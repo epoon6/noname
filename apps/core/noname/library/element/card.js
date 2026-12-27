@@ -164,7 +164,7 @@ export class Card extends HTMLDivElement {
 		natures.addArray(get.natureList(nature));
 		this.nature = get.nature(natures);
 		this.classList.add(nature);
-		let str = get.translation(this.nature) + "杀";
+		let str = get.translation(this.nature) + get.translation("sha");
 		this.node.name.innerText = str;
 		let name = get.name(this, false);
 		do {
@@ -196,7 +196,7 @@ export class Card extends HTMLDivElement {
 			this.nature = get.nature(natures);
 		}
 		this.classList.remove(nature);
-		let str = get.translation(this.nature) + "杀";
+		let str = get.translation(this.nature) + get.translation("sha");
 		this.node.name.innerText = str;
 		let name = get.name(this, false);
 		do {
@@ -596,7 +596,7 @@ export class Card extends HTMLDivElement {
 					}
 				}
 			}
-			name += "杀";
+			name += get.translation("sha");
 		}
 		this.node.name.innerHTML = name;
 		if (name.length >= 5) {

@@ -2641,7 +2641,7 @@ export class Create {
 										if (get.name(card) !== "sha") {
 											return;
 										}
-										return get.translation(get.color(card)) + "杀";
+										return get.translation(get.color(card)) + get.translation("sha");
 									})
 								);
 								Object.assign(
@@ -2652,9 +2652,9 @@ export class Create {
 										}
 										let perfix = get.translation(get.nature(card));
 										if (perfix == "") {
-											perfix = "普通";
+											perfix = get.translation("default") || "普通";
 										}
-										return perfix + "杀";
+										return perfix + get.translation("sha");
 									})
 								);
 								// @ts-expect-error ignore

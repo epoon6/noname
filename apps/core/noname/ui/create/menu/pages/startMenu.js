@@ -1,5 +1,6 @@
 import { menuContainer, popupContainer, updateActive, setUpdateActive, updateActiveCard, setUpdateActiveCard, menux, menuxpages, menuUpdates, openMenu, clickToggle, clickSwitcher, clickContainer, clickMenuItem, createMenu, createConfig } from "../index.js";
 import { ui, game, get, ai, lib, _status } from "noname";
+import { uiText } from "../../../../library/i18n.js";
 
 export const startMenu = function (connectMenu) {
 	/**
@@ -15,7 +16,7 @@ export const startMenu = function (connectMenu) {
 	var rightPane = start.lastChild;
 
 	/** 启动按钮 */
-	let startButton = ui.create.div(".menubutton.round.highlight", "启", start, function () {
+	let startButton = ui.create.div(".menubutton.round.highlight", uiText("go", "启"), start, function () {
 		if (this.animating || this.classList.contains("dim")) {
 			return;
 		}

@@ -1,4 +1,5 @@
 import { ui, game, get, lib, _status } from "noname";
+import { uiText } from "../../../library/i18n.js";
 
 export function openMenu(node, e, onclose) {
 	popupContainer.innerHTML = "";
@@ -466,7 +467,7 @@ export function menu(connectMenu) {
 				clickContainer.call(cacheMenuContainer, connectMenu);
 			}
 		};
-		menux = createMenu(connectMenu, ["开始", "选项", "武将", "卡牌", "扩展", "其它"], {
+		menux = createMenu(connectMenu, [uiText("start", "开始"), uiText("options", "选项"), uiText("characters", "武将"), uiText("cards", "卡牌"), uiText("extensions", "扩展"), uiText("other", "其它")], {
 			position: cacheMenuContainer,
 			bar: 40,
 		});
@@ -475,7 +476,7 @@ export function menu(connectMenu) {
 		ui.click.connectMenu = function () {
 			if (cacheMenuContainer.classList.contains("hidden")) {
 				if (_status.waitingForPlayer) {
-					startButton.innerHTML = "设";
+					startButton.innerHTML = uiText("set", "设");
 					var start = cacheMenux.pages[0].firstChild;
 					for (var i = 0; i < start.childNodes.length; i++) {
 						if (start.childNodes[i].mode != lib.configOL.mode) {
@@ -504,7 +505,7 @@ export function menu(connectMenu) {
 			}
 		};
 
-		menux = createMenu(connectMenu, ["模式", "武将", "卡牌"], {
+		menux = createMenu(connectMenu, [uiText("mode", "模式"), uiText("characters", "武将"), uiText("cards", "卡牌")], {
 			position: cacheMenuContainer,
 			bar: 123,
 		});
