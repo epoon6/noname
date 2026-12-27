@@ -198,6 +198,7 @@
 	"bannedpile": {},
 	"customcardpile": {},
 	"addedpile": {},
+	"language": "zh",
 	"mode": "identity",
 	"mode_config": {
 		"global": {

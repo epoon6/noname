@@ -25,6 +25,7 @@ import { ZhanfaManager } from "./zhanfa.js";
 import skills from "./skill.js";
 import { DefaultFileSystemAdapter, FileSystem } from "./fs/index.js";
 import help from "./help";
+import { resolveTranslation } from "./i18n.js";
 
 const html = dedent;
 
@@ -971,6 +972,20 @@ export class Library {
 		general: {
 			name: "通用",
 			config: {
+				language: {
+					name: "语言",
+					init: "zh",
+					item: {
+						zh: "中文",
+						en: "English",
+					},
+					intro: "切换游戏语言。尚未翻译的文本会保持中文。更改后会重新启动。",
+					restart: true,
+					onclick(item) {
+						game.saveConfig("language", item);
+						game.reload();
+					},
+				},
 				low_performance: {
 					name: "流畅模式",
 					init: false,
@@ -10244,6 +10259,13 @@ export class Library {
 			visible_sxrm_connect_tag: "连接牌",
 		},
 		{
+			get(target, prop, receiver) {
+				const value = Reflect.get(target, prop, receiver);
+				if (typeof prop === "string") {
+					return resolveTranslation(prop, value);
+				}
+				return value;
+			},
 			// get(target, prop, receiver) {
 			// 	return Reflect.get(target, prop, receiver);
 			// },

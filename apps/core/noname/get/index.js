@@ -4061,7 +4061,7 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 			} else {
 				str2 = get.translation(str.name);
 			}
-			if (str2 == "杀") {
+			if (str2 == "杀" || str2 == lib.translate.sha) {
 				str2 = "";
 				if (typeof str.nature == "string") {
 					let natures = str.nature.split(lib.natureSeparator).sort(lib.sort.nature);
@@ -4069,7 +4069,7 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 						str2 += lib.translate["nature_" + nature] || lib.translate[nature] || "";
 					}
 				}
-				str2 += "杀";
+				str2 += get.translation("sha");
 			}
 			if (get.itemtype(str) == "card" || str.isCard) {
 				if (_status.cardtag && str.cardid) {
