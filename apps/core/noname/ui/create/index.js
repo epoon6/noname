@@ -3173,7 +3173,7 @@ export class Create {
 					intro: ui.create.div(".intro", node),
 				};
 				var infoitem = get.character(item);
-				node.node.name.innerHTML = get.slimName(item);
+				node.node.name.innerHTML = get.stackedName(item);
 				if (lib.config.buttoncharacter_style == "default" || lib.config.buttoncharacter_style == "simple") {
 					if (lib.config.buttoncharacter_style == "simple") {
 						node.node.group.style.display = "none";

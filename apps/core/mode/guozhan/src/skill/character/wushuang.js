@@ -2307,10 +2307,10 @@ export default {
 				game.broadcastAll(
 					(player, name) => {
 						if (player.name1 == "gz_shichangshi") {
-							player.node.name.innerHTML = get.slimName(name);
+							player.node.name.innerHTML = get.stackedName(name);
 						}
 						if (player.name2 == "gz_shichangshi") {
-							player.node.name2.innerHTML = get.slimName(name);
+							player.node.name2.innerHTML = get.stackedName(name);
 						}
 					},
 					player,
@@ -2407,10 +2407,10 @@ export default {
 					} else {
 						game.broadcastAll(player => {
 							if (player.name1 == "gz_shichangshi") {
-								player.node.name.innerHTML = get.slimName(player.name1);
+								player.node.name.innerHTML = get.stackedName(player.name1);
 							}
 							if (player.name2 == "gz_shichangshi") {
-								player.node.name2.innerHTML = get.slimName(player.name2);
+								player.node.name2.innerHTML = get.stackedName(player.name2);
 							}
 						}, player);
 						player.changeSkin("gz_mowang", "gz_shichangshi_dead");
@@ -2432,10 +2432,10 @@ export default {
 					if (!player.getStorage("gz_danggu").length) {
 						game.broadcastAll(player => {
 							if (player.name1 == "gz_shichangshi") {
-								player.node.name.innerHTML = get.slimName(player.name1);
+								player.node.name.innerHTML = get.stackedName(player.name1);
 							}
 							if (player.name2 == "gz_shichangshi") {
-								player.node.name2.innerHTML = get.slimName(player.name2);
+								player.node.name2.innerHTML = get.stackedName(player.name2);
 							}
 						}, player);
 						player.changeSkin("gz_mowang", "gz_shichangshi");
@@ -2457,10 +2457,10 @@ export default {
 				async content(event, trigger, player) {
 					game.broadcastAll(player => {
 						if (player.name1 == "gz_shichangshi") {
-							player.node.name.innerHTML = get.slimName(player.name1);
+							player.node.name.innerHTML = get.stackedName(player.name1);
 						}
 						if (player.name2 == "gz_shichangshi") {
-							player.node.name2.innerHTML = get.slimName(player.name2);
+							player.node.name2.innerHTML = get.stackedName(player.name2);
 						}
 					}, player);
 					player.changeSkin("gz_mowang", "gz_shichangshi");
@@ -4366,13 +4366,13 @@ export default {
 							player.name1 = name2;
 							player.skin.name = name2;
 							player.node.avatar.setBackground(name2, "character");
-							player.node.name.innerHTML = get.slimName(name2);
+							player.node.name.innerHTML = get.stackedName(name2);
 
 							player.smoothAvatar(true);
 							player.name2 = name1;
 							player.skin.name2 = name1;
 							player.node.avatar2.setBackground(name1, "character");
-							player.node.name2.innerHTML = get.slimName(name1);
+							player.node.name2.innerHTML = get.stackedName(name1);
 						},
 						player,
 						player.name1,

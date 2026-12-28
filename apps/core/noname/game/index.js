@@ -3982,12 +3982,12 @@ ${e instanceof Error ? e.stack : String(e)}`);
 						source.sex = info2[0];
 					}
 					source.node.avatar2.setBackground(content.to, "character");
-					source.node.name2.innerHTML = get.slimName(content.to);
+					source.node.name2.innerHTML = get.stackedName(content.to);
 				} else {
 					source.name = content.to;
 					source.sex = info2[0];
 					source.node.avatar.setBackground(content.to, "character");
-					source.node.name.innerHTML = get.slimName(content.to);
+					source.node.name.innerHTML = get.stackedName(content.to);
 				}
 				source.maxHp = content.hp;
 				this.update();
@@ -8233,7 +8233,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 						if (event.friendlist.includes(this)) {
 							event.friendlist.remove(this);
 							event.moveNode(this, this.index);
-							this.nodename.innerHTML = get.slimName(this.link);
+							this.nodename.innerHTML = get.stackedName(this.link);
 						} else {
 							event.friendlist.push(this);
 						}
@@ -8259,7 +8259,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 							this.link = event.replacing;
 							this.setBackground(event.replacing, "character");
 
-							this.nodename.innerHTML = get.slimName(event.replacing);
+							this.nodename.innerHTML = get.stackedName(event.replacing);
 							this.nodename.dataset.nature = get.groupnature(lib.character[event.replacing][1]);
 
 							delete event.replacing;
@@ -8444,7 +8444,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 						let name = event.list2[i];
 						event.avatars[i].setBackground(name, "character");
 						event.avatars[i].link = name;
-						event.avatars[i].nodename = ui.create.div(".name", event.avatars[i], get.slimName(name));
+						event.avatars[i].nodename = ui.create.div(".name", event.avatars[i], get.stackedName(name));
 						event.avatars[i].nodename.style.fontFamily = lib.config.name_font;
 						event.avatars[i].index = i + event.config.width;
 						event.avatars[i].addTempClass("start");

@@ -3530,7 +3530,7 @@ export class Player extends HTMLDivElement {
 		this.node.intro.innerHTML = lib.config.intro;
 		this.node.name.dataset.nature = get.groupnature(this.group);
 		lib.setIntro(this);
-		this.node.name.innerHTML = get.slimName(character);
+		this.node.name.innerHTML = get.stackedName(character);
 		if (this.classList.contains("minskin") && this.node.name.querySelectorAll("br").length >= 4) {
 			this.node.name.classList.add("long");
 		}
@@ -3669,7 +3669,7 @@ export class Player extends HTMLDivElement {
 		this.node.intro.innerHTML = lib.config.intro;
 		this.node.name.dataset.nature = get.groupnature(this.group);
 		lib.setIntro(this);
-		this.node.name.innerHTML = get.slimName(character);
+		this.node.name.innerHTML = get.stackedName(character);
 		if (this.classList.contains("minskin") && this.node.name.querySelectorAll("br").length >= 4) {
 			this.node.name.classList.add("long");
 		}
@@ -3700,7 +3700,7 @@ export class Player extends HTMLDivElement {
 				}
 				this.classList.add(_status.video ? "unseen2_v" : "unseen2");
 			}
-			this.node.name2.innerHTML = get.slimName(character2);
+			this.node.name2.innerHTML = get.stackedName(character2);
 		}
 		if (this.storage.nohp) {
 			this.node.hp.hide();
@@ -3988,12 +3988,12 @@ export class Player extends HTMLDivElement {
 	$reinit12(newPairs) {
 		const player = this;
 		player.node.avatar.setBackground(newPairs[0], "character");
-		player.node.name.innerHTML = get.slimName(newPairs[0]);
+		player.node.name.innerHTML = get.stackedName(newPairs[0]);
 		player.name2 = newPairs[1];
 		player.classList.add("fullskin2");
 		player.node.avatar2.classList.remove("hidden");
 		player.node.avatar2.setBackground(newPairs[1], "character");
-		player.node.name2.innerHTML = get.slimName(newPairs[1]);
+		player.node.name2.innerHTML = get.stackedName(newPairs[1]);
 		if (player == game.me && ui.fakeme) {
 			ui.fakeme.style.backgroundImage = player.node.avatar.style.backgroundImage;
 		}
@@ -4003,7 +4003,7 @@ export class Player extends HTMLDivElement {
 			name = newPairs[0];
 		player.smoothAvatar(false);
 		player.node.avatar.setBackground(name, "character");
-		player.node.name.innerHTML = get.slimName(name);
+		player.node.name.innerHTML = get.stackedName(name);
 		player.classList.remove("fullskin2");
 		player.node.avatar2.classList.add("hidden");
 		player.node.name2.innerHTML = "";
@@ -4115,13 +4115,13 @@ export class Player extends HTMLDivElement {
 				this.smoothAvatar(true);
 			}
 			this.node.avatar2.setBackground(to, "character");
-			this.node.name2.innerHTML = get.slimName(to);
+			this.node.name2.innerHTML = get.stackedName(to);
 		} else if (this.name == to || this.name1 == to) {
 			if (smooth) {
 				this.smoothAvatar(false);
 			}
 			this.node.avatar.setBackground(to, "character");
-			this.node.name.innerHTML = get.slimName(to);
+			this.node.name.innerHTML = get.stackedName(to);
 
 			if (this == game.me && ui.fakeme) {
 				ui.fakeme.style.backgroundImage = this.node.avatar.style.backgroundImage;
