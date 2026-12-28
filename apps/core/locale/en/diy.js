@@ -349,7 +349,15 @@ const translates = {
 	"junk_liuyan_prefix": "OL",
 	"ns_shijian": "Shi Jian",
 	"nspianwu": "Graceful Dance",
-	"nspianwu_info": "<font color=red>Special effect: your skills cannot be disabled or lost.</font><br>Locked Skill. You create a random trigger skill at the following timings: after the game starts; after you take damage; when you deal damage (within three rounds); at the end of your turn. Then you let a character gain this skill. Skills created this way can be activated at most five times per turn."
+	"nspianwu_info": "<font color=red>Special effect: your skills cannot be disabled or lost.</font><br>Locked Skill. You create a random trigger skill at the following timings: after the game starts; after you take damage; when you deal damage (within three rounds); at the end of your turn. Then you let a character gain this skill. Skills created this way can be activated at most five times per turn.",
+	"diy_tieba": "Forum Designs",
+	"diy_noname": "Noname Exclusive",
+	"diy_key": "Out of Category",
+	"diy_yijiang": "Design Contest 2020",
+	"diy_yijiang2": "Design Contest 2021",
+	"diy_yijiang3": "Design Contest 2022",
+	"diy_fakenews": "Sanguosha Rumors",
+	"diy_trashbin": "Trash Bin"
 };
 
 export default translates;
