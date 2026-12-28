@@ -10,6 +10,7 @@ import { security, CodeSnippet, ErrorManager } from "@/util/sandbox.js";
 import JSZip from "jszip";
 import { HTMLPoptipElement } from "@/library/poptip.js";
 import { CacheContext } from "@/library/cache/cacheContext.js";
+import { getLanguage, setDisplayText, textEquals, tf, translateText } from "@/library/i18n.js";
 
 // 用于标识Map、Set等对象在序列化中的类型
 // 使用了md5("__noname_type")的值作为键
@@ -1520,11 +1521,16 @@ export class Get {
 		if (target) {
 			let str = get.translation(target);
 			if (target === player) {
-				str += "（你）";
+				str += translateText("（你）");
 			}
-			return `是否对${str}发动〖${get.skillTranslation(skill, player)}〗？`;
+			return tf("prompt_use_skill_on", "是否对{target}发动〖{skill}〗？", {
+				target: str,
+				skill: get.skillTranslation(skill, player),
+			});
 		}
-		return `是否发动〖${get.skillTranslation(skill, player)}〗？`;
+		return tf("prompt_use_skill", "是否发动〖{skill}〗？", {
+			skill: get.skillTranslation(skill, player),
+		});
 	}
 	/**
 	 * 返回发动技能时的询问提示文本，并在存在技能描述时附加描述。
@@ -4148,7 +4154,7 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 			if (lib.translate["nature_" + str]) {
 				return lib.translate["nature_" + str];
 			}
-			return str;
+			return translateText(str);
 		}
 		if (typeof str == "number" || typeof str == "boolean") {
 			return str.toString();
@@ -4208,6 +4214,16 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 	cnNumber(num, ordinal) {
 		if (isNaN(num)) {
 			return "";
+		}
+		if (getLanguage() === "en") {
+			const numStr = "" + num;
+			if (numStr === "Infinity") {
+				return "∞";
+			}
+			if (numStr === "-Infinity") {
+				return "-∞";
+			}
+			return /^\d+$/.test(numStr) ? numStr : num;
 		}
 		let numStr = "" + num;
 		if (numStr === "Infinity") {
@@ -5814,20 +5830,20 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 					}
 				}
 				ui.create.div(".menubutton.pointerdiv", banall ? "全部禁用" : "全部启用", uiintro.content, function () {
-					if (this.innerHTML == "全部禁用") {
+					if (textEquals(this, "全部禁用")) {
 						for (var i = 0; i < page.childElementCount; i++) {
 							if (page.childNodes[i].bannedname.indexOf("zhinang_tricks") == -1 && page.childNodes[i].bannedname && page.childNodes[i].classList.contains("on")) {
 								clickBanned.call(page.childNodes[i]);
 							}
 						}
-						this.innerHTML = "全部启用";
+						setDisplayText(this, "全部启用");
 					} else {
 						for (var i = 0; i < page.childElementCount; i++) {
 							if (page.childNodes[i].bannedname.indexOf("zhinang_tricks") == -1 && page.childNodes[i].bannedname && !page.childNodes[i].classList.contains("on")) {
 								clickBanned.call(page.childNodes[i]);
 							}
 						}
-						this.innerHTML = "全部禁用";
+						setDisplayText(this, "全部禁用");
 					}
 				}).style.marginTop = "-10px";
 				ui.create.div(".placeholder.slim", uiintro.content);
@@ -6085,20 +6101,20 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 					}
 				}
 				ui.create.div(".menubutton.pointerdiv", banall ? "全部禁用" : "全部启用", uiintro.content, function () {
-					if (this.innerHTML == "全部禁用") {
+					if (textEquals(this, "全部禁用")) {
 						for (var i = 0; i < page.childElementCount; i++) {
 							if (page.childNodes[i].bannedname && page.childNodes[i].classList.contains("on")) {
 								clickBanned.call(page.childNodes[i]);
 							}
 						}
-						this.innerHTML = "全部启用";
+						setDisplayText(this, "全部启用");
 					} else {
 						for (var i = 0; i < page.childElementCount; i++) {
 							if (page.childNodes[i].bannedname && !page.childNodes[i].classList.contains("on")) {
 								clickBanned.call(page.childNodes[i]);
 							}
 						}
-						this.innerHTML = "全部禁用";
+						setDisplayText(this, "全部禁用");
 					}
 				}).style.marginTop = "-10px";
 				ui.create.div(".placeholder.slim", uiintro.content);

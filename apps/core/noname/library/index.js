@@ -25,7 +25,7 @@ import { ZhanfaManager } from "./zhanfa.js";
 import skills from "./skill.js";
 import { DefaultFileSystemAdapter, FileSystem } from "./fs/index.js";
 import help from "./help";
-import { resolveTranslation } from "./i18n.js";
+import { resolveTranslation, setDisplayText, textEquals } from "./i18n.js";
 
 const html = dedent;
 
@@ -1347,7 +1347,7 @@ export class Library {
 					clear: true,
 					unfrequent: true,
 					onclick() {
-						if (this.innerHTML == "<span>确认清除</span>") {
+						if (textEquals(this, "<span>确认清除</span>")) {
 							game.saveConfig("favouriteCharacter", [], true);
 							alert("已清除所有收藏武将");
 						} else {
@@ -1364,7 +1364,7 @@ export class Library {
 					clear: true,
 					unfrequent: true,
 					onclick() {
-						if (this.innerHTML == "<span>确认清除</span>") {
+						if (textEquals(this, "<span>确认清除</span>")) {
 							if (confirm("点击确定清除全模式禁用武将，否则清除当前模式禁用武将")) {
 								lib.config.all.mode.forEach(mode => game.saveConfig(`${mode}_banned`, [], mode));
 								alert("全模式禁用武将已清除！");
@@ -1386,7 +1386,7 @@ export class Library {
 					clear: true,
 					unfrequent: true,
 					onclick() {
-						if (this.innerHTML == "<span>确认清除</span>") {
+						if (textEquals(this, "<span>确认清除</span>")) {
 							if (confirm("点击确定清除全模式最近选将记录，否则清除当前模式最近选将记录")) {
 								lib.config.all.mode.forEach(mode => game.saveConfig("recentCharacter", [], mode));
 								alert("全模式最近选将记录已清除！");
@@ -2218,7 +2218,7 @@ export class Library {
 					onclick(background, node) {
 						if (node && node.firstChild) {
 							var menu = node.parentNode;
-							if (node.firstChild.innerHTML == get.verticalStr("隐藏")) {
+							if (textEquals(node.firstChild, get.verticalStr("隐藏"))) {
 								menu.parentNode.noclose = true;
 								node.remove();
 								menu.updateBr();
@@ -2236,7 +2236,7 @@ export class Library {
 									this.lastChild.innerHTML = lib.configMenu.appearence.config.image_background.item[lib.config.image_background];
 									return;
 								}
-							} else if (node.firstChild.innerHTML == get.verticalStr("删除")) {
+							} else if (textEquals(node.firstChild, get.verticalStr("删除"))) {
 								menu.parentNode.noclose = true;
 								if (confirm("是否删除此背景？（此操作不可撤销）")) {
 									node.remove();
@@ -5139,7 +5139,7 @@ export class Library {
 				reset_hiddenpack: {
 					name: "重置隐藏内容",
 					onclick() {
-						if (this.firstChild.innerHTML != "已重置") {
+						if (!textEquals(this.firstChild, "已重置")) {
 							this.firstChild.innerHTML = "已重置";
 							game.saveConfig("hiddenModePack", []);
 							game.saveConfig("hiddenCharacterPack", []);
@@ -5162,7 +5162,7 @@ export class Library {
 				reset_tutorial: {
 					name: "重置新手向导",
 					onclick() {
-						if (this.firstChild.innerHTML != "已重置") {
+						if (!textEquals(this.firstChild, "已重置")) {
 							this.firstChild.innerHTML = "已重置";
 							game.saveConfig("new_tutorial", false);
 							game.saveConfig("prompt_hidebg");
@@ -5218,7 +5218,7 @@ export class Library {
 					name: "重置无效扩展",
 					clear: true,
 					async onclick() {
-						if (this.firstChild.innerHTML != "已重置") {
+						if (!textEquals(this.firstChild, "已重置")) {
 							let config = lib.config;
 							if (get.is.object(config)) {
 								let extensionList = config.extensions;
@@ -5465,15 +5465,15 @@ export class Library {
 				name: "隐藏此扩展",
 				clear: true,
 				onclick() {
-					if (this.firstChild.innerHTML == "隐藏此扩展") {
-						this.firstChild.innerHTML = "此扩展将在重启后隐藏";
+					if (textEquals(this.firstChild, "隐藏此扩展")) {
+						setDisplayText(this.firstChild, "此扩展将在重启后隐藏");
 						lib.config.hiddenPlayPack.add("cardpile");
 						if (!lib.config.prompt_hidepack) {
 							alert("隐藏的扩展包可通过选项-其它-重置隐藏内容恢复");
 							game.saveConfig("prompt_hidepack", true);
 						}
 					} else {
-						this.firstChild.innerHTML = "隐藏此扩展";
+						setDisplayText(this.firstChild, "隐藏此扩展");
 						lib.config.hiddenPlayPack.remove("cardpile");
 					}
 					game.saveConfig("hiddenPlayPack", lib.config.hiddenPlayPack);
@@ -5530,15 +5530,15 @@ export class Library {
 				name: "隐藏此扩展",
 				clear: true,
 				onclick() {
-					if (this.firstChild.innerHTML == "隐藏此扩展") {
-						this.firstChild.innerHTML = "此扩展将在重启后隐藏";
+					if (textEquals(this.firstChild, "隐藏此扩展")) {
+						setDisplayText(this.firstChild, "此扩展将在重启后隐藏");
 						lib.config.hiddenPlayPack.add("boss");
 						if (!lib.config.prompt_hidepack) {
 							alert("隐藏的扩展包可通过选项-其它-重置隐藏内容恢复");
 							game.saveConfig("prompt_hidepack", true);
 						}
 					} else {
-						this.firstChild.innerHTML = "隐藏此扩展";
+						setDisplayText(this.firstChild, "隐藏此扩展");
 						lib.config.hiddenPlayPack.remove("boss");
 					}
 					game.saveConfig("hiddenPlayPack", lib.config.hiddenPlayPack);
@@ -5594,15 +5594,15 @@ export class Library {
 				name: "隐藏此扩展",
 				clear: true,
 				onclick() {
-					if (this.firstChild.innerHTML == "隐藏此扩展") {
-						this.firstChild.innerHTML = "此扩展将在重启后隐藏";
+					if (textEquals(this.firstChild, "隐藏此扩展")) {
+						setDisplayText(this.firstChild, "此扩展将在重启后隐藏");
 						lib.config.hiddenPlayPack.add("coin");
 						if (!lib.config.prompt_hidepack) {
 							alert("隐藏的扩展包可通过选项-其它-重置隐藏内容恢复");
 							game.saveConfig("prompt_hidepack", true);
 						}
 					} else {
-						this.firstChild.innerHTML = "隐藏此扩展";
+						setDisplayText(this.firstChild, "隐藏此扩展");
 						lib.config.hiddenPlayPack.remove("coin");
 					}
 					game.saveConfig("hiddenPlayPack", lib.config.hiddenPlayPack);
@@ -7525,7 +7525,7 @@ export class Library {
 				reset_banBlacklist: {
 					name: "重置黑名单",
 					onclick() {
-						if (this.firstChild.innerHTML != "已重置") {
+						if (!textEquals(this.firstChild, "已重置")) {
 							this.firstChild.innerHTML = "已重置";
 							var banBlacklist = [];
 							game.saveConfig("banBlacklist", banBlacklist);
@@ -7540,7 +7540,7 @@ export class Library {
 				reset_grantedServers: {
 					name: "重置受信任的服务器列表",
 					onclick() {
-						if (this.firstChild.innerHTML != "已重置") {
+						if (!textEquals(this.firstChild, "已重置")) {
 							this.firstChild.innerHTML = "已重置";
 							security.resetGrantedServers();
 							setTimeout(() => {
