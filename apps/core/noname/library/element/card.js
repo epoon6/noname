@@ -599,9 +599,12 @@ export class Card extends HTMLDivElement {
 			name += get.translation("sha");
 		}
 		this.node.name.innerHTML = name;
-		if (name.length >= 5) {
+		const english = typeof document !== "undefined" && document.documentElement.lang === "en";
+		const longAt = english ? 8 : 5;
+		const longerAt = english ? 14 : 7;
+		if (name.length >= longAt) {
 			this.node.name.classList.add("long");
-			if (name.length >= 7) {
+			if (name.length >= longerAt) {
 				this.node.name.classList.add("longlong");
 			}
 		}

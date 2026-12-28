@@ -1,0 +1,132 @@
+/* English layout. Chinese keeps the vertical name boxes in layout.css. */
+
+html[lang="en"] .card > .name,
+html[lang="en"] .card.fullskin > .name,
+html[lang="en"] .card.fullimage > .name,
+html[lang="en"] .card.fullborder > .name,
+html[lang="en"] .button.card > .name,
+html[lang="en"] .dialog .buttons > .card > .name {
+	writing-mode: horizontal-tb !important;
+	-webkit-writing-mode: horizontal-tb !important;
+	left: 3px !important;
+	right: 3px !important;
+	top: 3px !important;
+	width: auto !important;
+	max-width: calc(100% - 6px);
+	height: auto !important;
+	padding: 1px 2px !important;
+	line-height: 1.05 !important;
+	font-size: 11px !important;
+	font-family: Helvetica, Arial, sans-serif !important;
+	text-align: center;
+	white-space: normal !important;
+	overflow: hidden;
+	transform: none !important;
+}
+
+html[lang="en"] .card > .name.long,
+html[lang="en"] .card.fullskin > .name.long,
+html[lang="en"] .dialog .buttons > .card > .name.long {
+	top: 2px !important;
+	font-size: 10px !important;
+}
+
+html[lang="en"] .card > .name.longlong,
+html[lang="en"] .card.fullskin > .name.longlong {
+	font-size: 9px !important;
+}
+
+html[lang="en"] .player > .name,
+html[lang="en"] .player > .name.name2,
+html[lang="en"] .player > .name_seat,
+html[lang="en"] #arena .player.minskin > .name,
+html[lang="en"] #arena.slim_player .player > .name,
+html[lang="en"] #arena:not(.chess) .player[data-position="0"] > .name,
+html[lang="en"] #window > .choosedouble.character > .name {
+	writing-mode: horizontal-tb !important;
+	-webkit-writing-mode: horizontal-tb !important;
+	left: 3px !important;
+	right: 3px !important;
+	top: auto !important;
+	bottom: 3px !important;
+	width: auto !important;
+	max-width: calc(100% - 6px);
+	max-height: 32px;
+	font-size: 12px !important;
+	font-family: Helvetica, Arial, sans-serif !important;
+	line-height: 1.1 !important;
+	text-align: center;
+	white-space: normal !important;
+	overflow: hidden;
+	transform: none !important;
+}
+
+html[lang="en"] .player > .name.name2,
+html[lang="en"] #arena > .player:not(.minskin) > .name.name2 {
+	left: auto !important;
+	right: 3px !important;
+	bottom: 18px !important;
+}
+
+html[lang="en"] .button.character > .name,
+html[lang="en"] .button.newstyle > .name,
+html[lang="en"] .dialog .buttons > .button.character > .name,
+html[lang="en"] .button.character.longcharacter > .name {
+	writing-mode: horizontal-tb !important;
+	-webkit-writing-mode: horizontal-tb !important;
+	left: 2px !important;
+	right: 2px !important;
+	top: auto !important;
+	bottom: 2px !important;
+	width: auto !important;
+	max-width: calc(100% - 4px);
+	max-height: 28px !important;
+	font-size: 11px !important;
+	font-family: Helvetica, Arial, sans-serif !important;
+	line-height: 1.05 !important;
+	text-align: center;
+	white-space: normal !important;
+	overflow: hidden;
+	transform: none !important;
+}
+
+html[lang="en"] .skill,
+html[lang="en"] .skilln {
+	position: relative !important;
+	display: block !important;
+	width: auto !important;
+	min-width: 70px;
+	max-width: 100%;
+	white-space: normal !important;
+	line-height: 1.2;
+}
+
+html[lang="en"] .player .identity > div {
+	font-size: 14px !important;
+	line-height: 16px !important;
+	font-family: Helvetica, Arial, sans-serif !important;
+}
+
+html[lang="en"] #splash > div > .splashtext {
+	writing-mode: horizontal-tb !important;
+	-webkit-writing-mode: horizontal-tb !important;
+	right: 8px;
+	bottom: 8px;
+	left: 8px;
+	font-size: 22px;
+	text-align: right;
+	white-space: normal;
+}
+
+html[lang="en"] .player > .turned > div,
+html[lang="en"] .tempname.vertical {
+	writing-mode: horizontal-tb !important;
+	-webkit-writing-mode: horizontal-tb !important;
+	white-space: normal;
+}
+
+html[lang="en"] .mark-container.marks > .card.fullskin > .name,
+html[lang="en"] .marks > .card > .name {
+	font-size: 9px !important;
+	transform: none !important;
+}

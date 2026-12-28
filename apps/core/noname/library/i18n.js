@@ -431,6 +431,22 @@ export function applyDocumentLanguage() {
 	}
 	document.documentElement.lang = language === "en" ? "en" : "zh-CN";
 	document.title = language === "en" ? "Noname" : "无名杀";
+	syncEnglishLayout();
+}
+
+function syncEnglishLayout() {
+	const existing = document.getElementById("en-layout");
+	if (language !== "en") {
+		if (existing) {
+			existing.remove();
+		}
+		return;
+	}
+	const link = existing || document.createElement("link");
+	link.id = "en-layout";
+	link.rel = "stylesheet";
+	link.href = "layout/default/en.css";
+	document.head.appendChild(link);
 }
 
 let languageSwitcherMounted = false;

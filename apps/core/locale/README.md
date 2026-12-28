@@ -25,6 +25,10 @@ Settings keys look like `cfg_general_config_language_name`. Hardcoded UI keys lo
 
 Display code pulls those keys through `t()`, `uiText()`, `configText()`, and `translateText()`. Game logic still compares the Chinese source.
 
+## English layout
+
+Chinese names are drawn in vertical boxes. English uses `apps/core/layout/default/en.css`, which draws card names, character names, and skill labels horizontally so the longer text stays inside the box.
+
 ## Current English coverage
 
 - Engine dictionary: buttons, phases, factions, suits, seats
