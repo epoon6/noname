@@ -115,6 +115,9 @@ export default {
 				if (natureInfo) {
 					return natureInfo;
 				}
+				if (lib.translate.sha_info) {
+					return lib.translate.sha_info;
+				}
 				let str = "出牌阶段，对你攻击范围内的一名角色使用。其须使用一张【闪】，";
 				if (natures.includes("stab")) {
 					str += "且在此之后需弃置一张手牌（没有则不弃），";
@@ -4728,6 +4731,11 @@ export default {
 		renwang_info: "锁定技，黑色【杀】对你无效。",
 		renwang_skill_info: "锁定技，黑色【杀】对你无效。",
 		sha_info: "出牌阶段，对你攻击范围内的一名角色使用。其须使用一张【闪】，否则你对其造成1点伤害。",
+		sha_nature_fire_info: "出牌阶段，对你攻击范围内的一名角色使用。其须使用一张【闪】，否则你对其造成1点火属性伤害。",
+		sha_nature_thunder_info: "出牌阶段，对你攻击范围内的一名角色使用。其须使用一张【闪】，否则你对其造成1点雷属性伤害。",
+		sha_nature_ice_info: "出牌阶段，对你攻击范围内的一名角色使用。其须使用一张【闪】，否则你对其造成1点冰属性伤害。",
+		sha_nature_kami_info: "出牌阶段，对你攻击范围内的一名角色使用。其须使用一张【闪】，否则你对其造成1点神属性伤害。",
+		sha_nature_stab_info: "出牌阶段，对你攻击范围内的一名角色使用。其须使用一张【闪】，且在此之后需弃置一张手牌（没有则不弃），否则你对其造成1点伤害。",
 		shan_info: "抵消一张【杀】。",
 		tao_info: "①出牌阶段，对自己使用，目标角色回复1点体力。②当有角色处于濒死状态时，对该角色使用。目标角色回复1点体力。",
 		bagua_info: "当你需要使用或打出一张【闪】时，你可以进行判定。若结果为红色，则你视为使用或打出一张【闪】。",
