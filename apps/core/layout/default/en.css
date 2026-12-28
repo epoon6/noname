@@ -92,7 +92,7 @@ html[lang="en"] .button.character.longcharacter > .name {
 	top: 8px !important;
 	bottom: auto !important;
 	width: auto !important;
-	max-width: 62px;
+	max-width: 54px;
 	max-height: 64px !important;
 	font-size: 12px !important;
 	font-family: Helvetica, Arial, sans-serif !important;
@@ -149,6 +149,29 @@ html[lang="en"] .player .identity > div {
 	font-size: 14px !important;
 	line-height: 16px !important;
 	font-family: Helvetica, Arial, sans-serif !important;
+}
+
+html[lang="en"] .button.character > .identity {
+	left: auto !important;
+	right: 3px !important;
+	top: 3px !important;
+	width: auto !important;
+	max-width: 32px;
+	height: auto !important;
+	max-height: 78px;
+	flex-direction: column !important;
+	flex-wrap: nowrap !important;
+	align-items: flex-end;
+	overflow: hidden;
+}
+
+html[lang="en"] .button.character > .identity > div {
+	font-size: 9px !important;
+	line-height: 11px !important;
+	font-family: Helvetica, Arial, sans-serif !important;
+	white-space: nowrap;
+	text-align: right;
+	top: 0;
 }
 
 html[lang="en"] #splash > div > .splashtext {
