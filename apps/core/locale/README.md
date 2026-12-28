@@ -2,26 +2,35 @@
 
 Chinese is the source language. Packs still write Chinese into `lib.translate`.
 
-When the language setting is English, `lib.translate` returns the matching key from `apps/core/locale/en/`. If a key is missing, the Chinese text is used.
+Hardcoded UI and settings strings live in keyed dictionaries:
+
+- `apps/core/locale/zh/` holds the Chinese source
+- `apps/core/locale/en/` holds the English overlay
+- later languages add another folder with the same keys
+
+When the language setting is English, the game looks up the matching key. If a key is missing, the Chinese text is used.
 
 ## Switch language
 
 Options → General → Language. The game restarts after a change.
 
-## Add English text
+## Add a translation
 
-1. Put `key: "English"` entries in a file under `apps/core/locale/en/`.
-2. If you add a new file, import it from `loadLocale()` in `apps/core/noname/library/i18n.js`.
-3. Use the same keys as the Chinese `translate` tables (`caocao`, `sha`, `jianxiong_info`, `identity`, and so on).
+1. Copy the keys from `apps/core/locale/zh/` into `apps/core/locale/<lang>/`.
+2. Translate the values.
+3. If you add a new file, import it from `loadLocale()` in `apps/core/noname/library/i18n.js`.
+4. Use the same keys as the Chinese `translate` tables (`caocao`, `sha`, `jianxiong_info`, `identity`, and so on).
 
-UI chrome that is not in `lib.translate` uses `uiText("name", "中文")` and keys named `ui_name`.
+Settings keys look like `cfg_general_config_language_name`. Hardcoded UI keys look like `txt_` plus a short hash of the Chinese source.
+
+Display code pulls those keys through `t()`, `uiText()`, `configText()`, and `translateText()`. Game logic still compares the Chinese source.
 
 ## Current English coverage
-
-This is scaffolding, not a full translation:
 
 - Engine dictionary: buttons, phases, factions, suits, seats
 - Pack and mode names
 - Menu tabs and the language setting
 - Identity role labels
-- A few Standard cards and characters, to prove the overlay works
+- Standard and Military Expansion cards
+- Standard and Mythos characters
+- Hardcoded menus, settings, and in-match prompts, looked up from the same dictionaries
