@@ -1,3 +1,5 @@
+import { get } from "noname";
+
 // Mythos characters.
 const translates = {
 	"re_yuanshao": "Yuan Shao",
@@ -247,7 +249,7 @@ const translates = {
 	"xueyi": "Bloodline",
 	"mengjin": "Fierce Advance",
 	"huoji_info": "You may use a red hand card as Fire Attack.",
-	"bazhen_info": "Locked Skill. If your armor slot is empty and has not been abolished, you are considered to have Eight Diagram equipped.",
+	"bazhen_info": "Locked Skill. If your armor slot is empty and has not been abolished, you are considered to have Eight Trigrams equipped.",
 	"kanpo_info": "You may use any black hand card as Nullification.",
 	"niepan_info": "Limited Skill. During the play phase, or when you are dying, you may discard all cards in your areas and reset your character card, then draw three cards and recover HP to 3.",
 	"oldniepan_info": "Limited Skill. When you are dying, you may discard all cards in your areas and reset your character card, then draw three cards and recover HP to 3.",
@@ -345,18 +347,18 @@ const translates = {
 	"nzry_shicai_info": "After a non-equipment card you used finishes resolving, or after you become the target of an equipment card you used, if this card is the first card of that type you used this turn, you may place this card on top of the draw pile, then draw one card.",
 	"lianhuan": "Chain Link",
 	"lianhuan_info": "You may use or Recast a ♣ hand card as Iron Chain.",
-	"drlt_jueyan_info": "Once per play phase, you may abolish one equipment slot, then apply the matching effect: Weapon slot: your Slash usage limit this turn +3, and your Slash usage limit this game +1. Armor slot: you draw three cards, and your hand limit this game +3. Horse slots: cards you use this game have no distance limit. Treasure slot: you gain ${get.poptip(\"rejizhi\")}. Then modify ${get.poptip(\"drlt_jueyan\")}.",
-	"drlt_jueyan_rewrite_info": "Once per play phase, you may abolish one equipment slot, then apply the matching effect: Weapon slot: your Slash usage limit this turn +3. Armor slot: you draw three cards, and your hand limit this turn +3. Horse slots: cards you use this turn have no distance limit. Treasure slot: you gain ${get.poptip(\"rejizhi\")} until the end of the turn.",
-	"drlt_poshi_info": "Awakening Skill. At the start of the preparation phase, if all of your equipment slots have been abolished or your HP is 1, you reduce your max HP by 1, draw until you have hand cards equal to your max HP, lose ${get.poptip(\"drlt_jueyan\")}, and gain ${get.poptip(\"drlt_huairou\")}.",
-	"drlt_hongju_info": "Awakening Skill. During the preparation phase, if the number of \"Glory\" is at least 3 and a character has died, you may replace an equal number of \"Glory\" with any number of hand cards, then reduce your max HP by 1 and gain ${get.poptip(\"drlt_qingce\")}.",
-	"hongju_info": "Awakening Skill. During the preparation phase, if the number of \"Glory\" on your character card is at least 3, you trigger this skill. You may exchange any number of hand cards for an equal number of \"Glory\". You reduce your max HP by 1 and gain the skill ${get.poptip(\"qingce\")}.",
-	"zhiji_info": "Awakening Skill. During the preparation phase, if you have no hand cards, you must recover 1 HP or draw two cards, then reduce your max HP by 1 and gain the skill ${get.poptip(\"reguanxing\")}.",
-	"ruoyu_info": "Lord Skill. Awakening Skill. During the preparation phase, if your HP is the lowest (or tied for lowest), you must increase your max HP by 1 and recover 1 HP, then gain the skill ${get.poptip(\"rejijiang\")}.",
-	"zaoxian_info": "Awakening Skill. During the preparation phase, if you have at least three \"Field\" cards on your character card, you reduce your max HP by 1 and gain the skill ${get.poptip(\"jixi\")}.",
-	"hunzi_info": "Awakening Skill. During the preparation phase, if your HP is 1, you reduce your max HP by 1 and gain the skills ${get.poptip(\"reyingzi\")} and ${get.poptip(\"gzyinghun\")}.",
-	"zhiba_info": "Lord Skill. Once per play phase of another Wu character, they may compare cards with you. If that character does not win, you may obtain both compared cards. If you have already activated ${get.poptip(\"hunzi\")}, you may refuse this comparison.",
-	"xinfu_guhuo_info": "Once per turn. You may place one hand card face-down and use or play it as a basic card or ordinary trick card. Other characters, in order, choose whether to challenge. When a character challenges, you stop the challenge process and reveal this card: if it is false, this card is void; if it is true, that character gains ${get.poptip(\"chanyuan\")}.",
-	"chanyuan_info": "Locked Skill. You cannot challenge during the resolution of ${get.poptip(\"xinfu_guhuo\")}. When your HP is 1, your other skills are disabled.",
+	"drlt_jueyan_info": `Once per play phase, you may abolish one equipment slot, then apply the matching effect: Weapon slot: your Slash usage limit this turn +3, and your Slash usage limit this game +1. Armor slot: you draw three cards, and your hand limit this game +3. Horse slots: cards you use this game have no distance limit. Treasure slot: you gain ${get.poptip("rejizhi")}. Then modify ${get.poptip("drlt_jueyan")}.`,
+	"drlt_jueyan_rewrite_info": `Once per play phase, you may abolish one equipment slot, then apply the matching effect: Weapon slot: your Slash usage limit this turn +3. Armor slot: you draw three cards, and your hand limit this turn +3. Horse slots: cards you use this turn have no distance limit. Treasure slot: you gain ${get.poptip("rejizhi")} until the end of the turn.`,
+	"drlt_poshi_info": `Awakening Skill. At the start of the preparation phase, if all of your equipment slots have been abolished or your HP is 1, you reduce your max HP by 1, draw until you have hand cards equal to your max HP, lose ${get.poptip("drlt_jueyan")}, and gain ${get.poptip("drlt_huairou")}.`,
+	"drlt_hongju_info": `Awakening Skill. During the preparation phase, if the number of "Glory" is at least 3 and a character has died, you may replace an equal number of "Glory" with any number of hand cards, then reduce your max HP by 1 and gain ${get.poptip("drlt_qingce")}.`,
+	"hongju_info": `Awakening Skill. During the preparation phase, if the number of "Glory" on your character card is at least 3, you trigger this skill. You may exchange any number of hand cards for an equal number of "Glory". You reduce your max HP by 1 and gain the skill ${get.poptip("qingce")}.`,
+	"zhiji_info": `Awakening Skill. During the preparation phase, if you have no hand cards, you must recover 1 HP or draw two cards, then reduce your max HP by 1 and gain the skill ${get.poptip("reguanxing")}.`,
+	"ruoyu_info": `Lord Skill. Awakening Skill. During the preparation phase, if your HP is the lowest (or tied for lowest), you must increase your max HP by 1 and recover 1 HP, then gain the skill ${get.poptip("rejijiang")}.`,
+	"zaoxian_info": `Awakening Skill. During the preparation phase, if you have at least three "Field" cards on your character card, you reduce your max HP by 1 and gain the skill ${get.poptip("jixi")}.`,
+	"hunzi_info": `Awakening Skill. During the preparation phase, if your HP is 1, you reduce your max HP by 1 and gain the skills ${get.poptip("reyingzi")} and ${get.poptip("gzyinghun")}.`,
+	"zhiba_info": `Lord Skill. Once per play phase of another Wu character, they may compare cards with you. If that character does not win, you may obtain both compared cards. If you have already activated ${get.poptip("hunzi")}, you may refuse this comparison.`,
+	"xinfu_guhuo_info": `Once per turn. You may place one hand card face-down and use or play it as a basic card or ordinary trick card. Other characters, in order, choose whether to challenge. When a character challenges, you stop the challenge process and reveal this card: if it is false, this card is void; if it is true, that character gains ${get.poptip("chanyuan")}.`,
+	"chanyuan_info": `Locked Skill. You cannot challenge during the resolution of ${get.poptip("xinfu_guhuo")}. When your HP is 1, your other skills are disabled.`,
 	"olliangyin_info": "After cards move, if this move is the first event this turn while you have Good Match in which cards leave the game / enter the game, you may choose one other character. You and that character each draw one card / discard one card. Then you may choose yourself or one of those characters whose hand card count is X; that character recovers 1 HP (X is your number of \"Kong\").",
 };
 
