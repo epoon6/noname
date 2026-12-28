@@ -554,7 +554,16 @@ const translates = {
 	"stdanda": "Familiar",
 	"stdanda_info": "Once per round, when a character enters dying, you may let the damage source give them a card; otherwise they recover 1 HP.",
 	"stdzhuguo": "Aid the State",
-	"stdzhuguo_info": "Once during your play phase, you may let a character draw until they have two hand cards."
+	"stdzhuguo_info": "Once during your play phase, you may let a character draw until they have two hand cards.",
+	"sixiang_shaoyin": "Four Symbols Seal: Lesser Yin",
+	"sixiang_taiyin": "Four Symbols Seal: Greater Yin",
+	"sixiang_shaoyang": "Four Symbols Seal: Lesser Yang",
+	"sixiang_taiyang": "Four Symbols Seal: Greater Yang",
+	"sixiang_sort_qinglong": "Four Symbols Seal: Azure Dragon",
+	"sixiang_sort_baihu": "Four Symbols Seal: White Tiger",
+	"sixiang_sort_zhuque": "Four Symbols Seal: Vermilion Bird",
+	"sixiang_sort_xuanwu": "Four Symbols Seal: Black Tortoise",
+	"sixiang_zhencang": "Collection: Seal"
 };
 
 export default translates;
