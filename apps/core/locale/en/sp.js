@@ -1633,7 +1633,27 @@ const translates = {
 	"olremaozhu": "Flourishing Record",
 	"olremaozhu_info": "Locked Skill. At the start of the turn, or after you have drawn all cities of a \"Map\", you fill the suits in your hand to 4 and unfold a \"Map\". At the end of the turn, you gain one \"Map\" skill unfolded this turn until the end of your next turn.",
 	"olremaozhu_faq": "About Flourishing Record \"Map\"",
-	"olremaozhu_faq_info": `<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}<br><li>${get.poptip(mapName)}: \${{cities.map(get.poptip).join(", ")}`,
+	get olremaozhu_faq_info() {
+		const mapSkill = new Map([
+			["pxbingzhou", ["pxqixian", "pxyanmen", "pxjiuyuan", "pxwuxiang"]],
+			["pxjizhou", ["pxbohai", "pxchangshan", "pxjulu", "pxpingyuan"]],
+			["pxjingzhou", ["pxnanyang", "pxshangyong", "pxxiangyang", "pxjiangxia"]],
+			["pxliangzhou", ["pxjuyan", "pxdunhuang", "pxyumen", "pxwuwei"]],
+			["pxliangzhoux", ["pxhanzhong", "pxbaxi", "pxmianzhu", "pxfuling"]],
+			["pxningzhou", ["pxdianchi", "pxailao", "pxquting", "pxnanfu"]],
+			["pxqinzhou", ["pxlongxi", "pxtianshui", "pxwudu", "pxyinping"]],
+			["pxqingzhou", ["pxlean", "pxdonglai", "pxlinzi", "pxbeihai"]],
+			["pxsizhou", ["pxwenxi", "pxhandan", "pxhongnong", "pxwenxian"]],
+			["pxxuzhou", ["pxlangya", "pxpengcheng", "pxdonghai", "pxguangling"]],
+			["pxyanzhou", ["pxtaishan", "pxjuancheng", "pxchenliu", "pxrencheng"]],
+			["pxyangzhou", ["pxshouchun", "pxhefei", "pxjuchao", "pxlujiang"]],
+			["pxyizhou", ["pxchengdu", "pxlinqiong", "pxzangke", "pxzhuti"]],
+			["pxyongzhou", ["pxanding", "pxfengyi", "pxfufeng", "pxjingzhao"]],
+			["pxyouzhou", ["pxxuantu", "pxbeiping", "pxfanyang", "pxdaifang"]],
+			["pxyuzhou", ["pxxuchang", "pxpeixian", "pxqiaoxian", "pxrunan"]],
+		]);
+		return "<br>" + [...mapSkill].map(([mapName, cities]) => `<li>${get.poptip(mapName)}: ${cities.map(get.poptip).join(", ")}`).join("<br>");
+	},
 	"olrejinlan": "Survey All",
 	"olrejinlan_info": "After you use a ♠/♥/♣/♦ card during your turn, you may draw all \"Maps\" of the east / west / south / north direction. After you draw a city, perform that city's effect.",
 	"olcaifeng": "Collect Customs",

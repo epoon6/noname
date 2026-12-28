@@ -12,7 +12,7 @@ When the language setting is English, the game looks up the matching key. If a k
 
 ## Switch language
 
-A **中文 / English** switch stays in the top-right corner of the screen, including the start screen. The same setting is also under Options → General → Language. Changing it restarts the game.
+A **中文 / English** switch stays at the bottom center of the screen, including the start screen. The same setting is also under Options → General → Language. Changing it restarts the game.
 
 ## Add a translation
 
@@ -34,7 +34,7 @@ Chinese names are drawn in vertical boxes. English uses `apps/core/layout/defaul
 - Engine dictionary: buttons, phases, factions, suits, seats
 - Pack and mode names
 - Menu tabs and the language setting
-- A top-right 中文 / English switch that stays visible without opening Options
+- A bottom-center 中文 / English switch that stays visible without opening Options
 - Identity role labels
 - Standard and Military Expansion cards, with rule text kept short and checked against how the cards work
 - Character names, skill names, and skill text for every character pack
