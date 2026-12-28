@@ -36,6 +36,6 @@ Chinese names are drawn in vertical boxes. English uses `apps/core/layout/defaul
 - Menu tabs and the language setting
 - A top-right 中文 / English switch that stays visible without opening Options
 - Identity role labels
-- Standard and Military Expansion cards
-- Standard and Mythos characters
+- Standard and Military Expansion cards, with rule text kept short and checked against how the cards work
+- Character names, skill names, and skill text for every character pack
 - Hardcoded menus, settings, and in-match prompts, looked up from the same dictionaries
