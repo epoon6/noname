@@ -467,8 +467,9 @@ export function mountLanguageSwitcher() {
 #language-switch {
 	position: fixed;
 	bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-	left: 50%;
-	transform: translateX(-50%);
+	right: calc(10px + env(safe-area-inset-right, 0px));
+	left: auto;
+	transform: none;
 	z-index: 200;
 	display: flex;
 	align-items: stretch;

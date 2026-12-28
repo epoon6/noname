@@ -3149,6 +3149,79 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 	slimName(str) {
 		return get.verticalStr(get.slimNameHorizontal(str), true);
 	}
+	/**
+	 * Name markup for character cards. English stacks one word per line.
+	 * @param {string} str
+	 * @returns {string}
+	 */
+	stackedName(str) {
+		const html = get.slimName(str);
+		if (getLanguage() !== "en" || !html) {
+			return html;
+		}
+		return get.stackNameWords(html);
+	}
+	/**
+	 * @param {string} html
+	 * @returns {string}
+	 */
+	stackNameWords(html) {
+		if (typeof html != "string" || !html) {
+			return "";
+		}
+		if (typeof document == "undefined") {
+			return html
+				.replace(/<[^>]+>/g, " ")
+				.trim()
+				.split(/\s+/)
+				.filter(Boolean)
+				.join("<br>");
+		}
+		const holder = document.createElement("div");
+		holder.innerHTML = html;
+		const words = [];
+		const pushWord = (text, styleNode) => {
+			const word = text.trim();
+			if (!word) {
+				return;
+			}
+			if (styleNode) {
+				const span = styleNode.cloneNode(false);
+				span.textContent = word;
+				words.push(span.outerHTML);
+			} else {
+				const span = document.createElement("span");
+				span.textContent = word;
+				words.push(span.innerHTML);
+			}
+		};
+		const walk = node => {
+			if (node.nodeType == Node.TEXT_NODE) {
+				const parent = node.parentNode;
+				const styleNode = parent && parent !== holder && parent.nodeType == Node.ELEMENT_NODE ? parent : null;
+				for (const part of node.textContent.split(/\s+/)) {
+					pushWord(part, styleNode);
+				}
+				return;
+			}
+			if (node.nodeType != Node.ELEMENT_NODE || node.tagName == "BR") {
+				return;
+			}
+			if (node.tagName == "SPAN" && node.children.length == 0) {
+				for (const part of node.textContent.split(/\s+/)) {
+					pushWord(part, node);
+				}
+				return;
+			}
+			for (const child of Array.from(node.childNodes)) {
+				walk(child);
+			}
+		};
+		for (const child of Array.from(holder.childNodes)) {
+			walk(child);
+		}
+		return words.join("<br>");
+	}
 	time() {
 		if (lib.status.dateDelaying) {
 			return lib.getUTC(lib.status.dateDelaying) - lib.getUTC(lib.status.date) - lib.status.dateDelayed;
