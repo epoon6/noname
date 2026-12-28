@@ -6,6 +6,7 @@ import { extensionMenu } from "./menu/pages/exetensionMenu.js";
 import { optionsMenu } from "./menu/pages/optionsMenu.js";
 import { otherMenu } from "./menu/pages/otherMenu.js";
 import { startMenu } from "./menu/pages/startMenu.js";
+import { translatePhrase, translateText } from "../../library/i18n.js";
 import { createEditor } from "./editor.js";
 import { Pagination } from "@/util/pagination.js";
 
@@ -410,7 +411,8 @@ export class Create {
 			node.setPosition(divposition);
 		}
 		if (innerHTML) {
-			node.innerHTML = innerHTML;
+			node._i18nSource = innerHTML;
+			node.innerHTML = translateText(innerHTML);
 		}
 		if (listen) {
 			node.listen(listen);
@@ -504,7 +506,8 @@ export class Create {
 			HTMLDivElement.prototype.setPosition.call(node, divposition);
 		}
 		if (innerHTML) {
-			node.innerHTML = innerHTML;
+			node._i18nSource = innerHTML;
+			node.innerHTML = translateText(innerHTML);
 		}
 		if (listen) {
 			node.onclick = listen;
@@ -1796,7 +1799,7 @@ export class Create {
 	}
 	caption(str, position) {
 		var caption = ui.create.div(".caption", position);
-		caption.innerHTML = str;
+		caption.innerHTML = translatePhrase(str);
 		return caption;
 	}
 	control() {

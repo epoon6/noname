@@ -11,6 +11,7 @@
  */
 
 import { _status, lib, get, ai, ui } from "noname";
+import { textEquals, translatePhrase } from "@/library/i18n.js";
 import { isClass, userAgentLowerCase, GeneratorFunction, AsyncFunction, delay } from "@/util/index.js";
 
 import { DynamicStyle } from "./dynamic-style/index.js";
@@ -3055,7 +3056,7 @@ export class Game {
 			name: "删除此扩展",
 			clear: true,
 			onclick() {
-				if (this.innerHTML != "<span>确认删除</span>") {
+				if (!textEquals(this, "<span>确认删除</span>")) {
 					this.innerHTML = "<span>确认删除</span>";
 					new Promise(resolve => setTimeout(resolve, 1000)).then(() => (this.innerHTML = "<span>删除此扩展</span>"));
 					return;
@@ -5069,10 +5070,10 @@ ${e instanceof Error ? e.stack : String(e)}`);
 			} else if (typeof arguments[i] == "string") {
 				if (arguments[i].startsWith("###")) {
 					var list = arguments[i].slice(3).split("###");
-					str = list[0];
-					str2 = list[1];
+					str = translatePhrase(list[0]);
+					str2 = translatePhrase(list[1]);
 				} else {
-					str = arguments[i];
+					str = translatePhrase(arguments[i]);
 				}
 			} else if (typeof arguments[i] == "boolean") {
 				forced = arguments[i];

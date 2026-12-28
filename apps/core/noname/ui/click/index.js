@@ -1,4 +1,5 @@
 import { lib, game, get, _status, ui } from "noname";
+import { setDisplayText, textEquals, translatePhrase, translateText } from "../library/i18n.js";
 export class Click {
 	/**
 	 * @type {() => void}
@@ -628,11 +629,11 @@ export class Click {
 	}
 	favouriteCharacter(e) {
 		if (typeof this.link == "string") {
-			if (this.innerHTML == "添加收藏") {
-				this.innerHTML = "移除收藏";
+			if (textEquals(this, "添加收藏")) {
+				setDisplayText(this, "移除收藏");
 				lib.config.favouriteCharacter.add(this.link);
 			} else {
-				this.innerHTML = "添加收藏";
+				setDisplayText(this, "添加收藏");
 				lib.config.favouriteCharacter.remove(this.link);
 			}
 			if (ui.favouriteCharacter) {
@@ -772,8 +773,8 @@ export class Click {
 			}
 			list2.push(list2[0]);
 			for (var i = 0; i < list2.length; i++) {
-				if (this.firstChild.innerHTML == list[list2[i]]) {
-					this.firstChild.innerHTML = list[list2[i + 1]];
+				if (textEquals(this.firstChild, list[list2[i]])) {
+					setDisplayText(this.firstChild, list[list2[i + 1]]);
 					this.dataset.color = list2[i + 1];
 					break;
 				}
@@ -1109,8 +1110,8 @@ export class Click {
 		};
 		uiintro._heightfixed = true;
 		var emotionTitle = ui.create.div(".text.center", "聊天表情", function () {
-			if (emotionTitle.innerHTML == "快捷语音") {
-				emotionTitle.innerHTML = "聊天表情";
+			if (textEquals(emotionTitle, "快捷语音")) {
+				setDisplayText(emotionTitle, "聊天表情");
 				list2.remove();
 				list3.remove();
 				uiintro.add(list1);
@@ -1118,7 +1119,7 @@ export class Click {
 					list2.firstChild.remove();
 				}
 			} else {
-				emotionTitle.innerHTML = "快捷语音";
+				setDisplayText(emotionTitle, "快捷语音");
 				list1.remove();
 				list2.remove();
 				uiintro.add(list3);
@@ -2950,7 +2951,7 @@ export class Click {
 						const targets = ui.selected.targets.slice();
 						let index = ui.selected.targets.indexOf(this);
 						for (let i = 0; i < targetprompt.length; i++) {
-							const target = targets.find(cur => cur.node.prompt && cur.node.prompt.innerHTML === targetprompt[i]);
+							const target = targets.find(cur => cur.node.prompt && (cur.node.prompt.innerHTML === targetprompt[i] || cur.node.prompt.innerHTML === translatePhrase(targetprompt[i]) || cur.node.prompt._i18nSource === targetprompt[i]));
 							if (target) {
 								targets.remove(target);
 							} else {

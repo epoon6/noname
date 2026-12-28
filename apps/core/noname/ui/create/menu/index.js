@@ -1,5 +1,5 @@
 import { ui, game, get, lib, _status } from "noname";
-import { uiText } from "../../../library/i18n.js";
+import { configItemText, configText, setDisplayText, textEquals, translatePhrase, uiText } from "../../../library/i18n.js";
 
 export function openMenu(node, e, onclose) {
 	popupContainer.innerHTML = "";
@@ -127,7 +127,7 @@ export function clickMenuItem() {
 	var config = node._link.config;
 	node._link.current = this.link;
 	var tmpName = node.lastChild.innerHTML;
-	node.lastChild.innerHTML = config.item[this._link];
+	node.lastChild.innerHTML = configItemText(config, this._link, config.item[this._link]);
 	if (config.onclick) {
 		if (config.onclick.call(node, this._link, this) === false) {
 			node.lastChild.innerHTML = tmpName;
@@ -173,7 +173,7 @@ export function createMenu(connectMenu, tabs, config) {
 	};
 	ui.click.menuTab = function (tab) {
 		for (var i = 0; i < menuTab.childNodes.length; i++) {
-			if (menuTab.childNodes[i].innerHTML == tab) {
+			if (textEquals(menuTab.childNodes[i], tab)) {
 				clickTab.call(menuTab.childNodes[i]);
 				return;
 			}
@@ -183,7 +183,9 @@ export function createMenu(connectMenu, tabs, config) {
 	for (var i = 0; i < tabs.length; i++) {
 		var active = i === (config.init || 0);
 		pages[i] = createPage(active ? menuContent : null);
-		ui.create.div(active ? ".active" : "", tabs[i], menuTab, clickTab)._link = pages[i];
+		var tabNode = ui.create.div(active ? ".active" : "", tabs[i], menuTab, clickTab);
+		tabNode._link = pages[i];
+		setDisplayText(tabNode, tabs[i]);
 	}
 	return {
 		menu: menu,
@@ -191,7 +193,7 @@ export function createMenu(connectMenu, tabs, config) {
 	};
 }
 export function createConfig(config, position) {
-	var node = ui.create.div(".config", config.name);
+	var node = ui.create.div(".config", configText(config, "name", config.name));
 	node._link = { config: config };
 	if (!config.clear) {
 		if (config.name != "开启") {
@@ -211,11 +213,12 @@ export function createConfig(config, position) {
 				if (typeof str == "function") {
 					str = str();
 				}
+				str = typeof config.intro == "function" ? translatePhrase(str) : configText(config, "intro", str);
 				uiintro._place_text = uiintro.add('<div class="text" style="display:inline">' + str + "</div>");
 			});
 		}
 	} else {
-		node.innerHTML = "<span>" + config.name + "</span>";
+		node.innerHTML = "<span>" + configText(config, "name", config.name) + "</span>";
 		if (!config.nopointer) {
 			node.classList.add("pointerspan");
 		}
@@ -229,7 +232,7 @@ export function createConfig(config, position) {
 		} else {
 			node.classList.add("switcher");
 			node.listen(clickSwitcher);
-			node._link.choosing = ui.create.div("", config.item[config.init] || config.init, node);
+			node._link.choosing = ui.create.div("", configItemText(config, config.init, config.item[config.init] || config.init), node);
 			node._link.menu = ui.create.div(".menu");
 			if (config.visualMenu) {
 				node._link.menu.classList.add("visual");
@@ -247,7 +250,7 @@ export function createConfig(config, position) {
 					} else {
 						node._link.menu.appendChild(visualMenu);
 					}
-					ui.create.div(".name", get.verticalStr(config.item[i] || i), visualMenu);
+					ui.create.div(".name", get.verticalStr(configItemText(config, i, config.item[i] || i)), visualMenu);
 					visualMenu._link = i;
 					if (config.visualMenu(visualMenu, i, config.item[i] || i, config) !== false) {
 						visualMenu.listen(clickMenuItem);
@@ -286,7 +289,7 @@ export function createConfig(config, position) {
 				node._link.menu.updateBr();
 			} else {
 				for (var i in config.item) {
-					var textMenu = ui.create.div("", config.item[i] || i, node._link.menu, clickMenuItem);
+					var textMenu = ui.create.div("", configItemText(config, i, config.item[i] || i), node._link.menu, clickMenuItem);
 					textMenu._link = i;
 					if (config.textMenu) {
 						config.textMenu(textMenu, i, config.item[i] || i, config);
@@ -467,7 +470,7 @@ export function menu(connectMenu) {
 				clickContainer.call(cacheMenuContainer, connectMenu);
 			}
 		};
-		menux = createMenu(connectMenu, [uiText("start", "开始"), uiText("options", "选项"), uiText("characters", "武将"), uiText("cards", "卡牌"), uiText("extensions", "扩展"), uiText("other", "其它")], {
+		menux = createMenu(connectMenu, ["开始", "选项", "武将", "卡牌", "扩展", "其它"], {
 			position: cacheMenuContainer,
 			bar: 40,
 		});
@@ -505,7 +508,7 @@ export function menu(connectMenu) {
 			}
 		};
 
-		menux = createMenu(connectMenu, [uiText("mode", "模式"), uiText("characters", "武将"), uiText("cards", "卡牌")], {
+		menux = createMenu(connectMenu, ["模式", "武将", "卡牌"], {
 			position: cacheMenuContainer,
 			bar: 123,
 		});
