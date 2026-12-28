@@ -1,4 +1,5 @@
 import { _status, get, lib, game, ai, ui } from "noname";
+import { tf, translatePhrase, translateText } from "../../library/i18n.js";
 import { CacheContext } from "../cache/cacheContext.js";
 import { ChildNodesWatcher } from "../cache/childNodesWatcher.js";
 import { security } from "@/util/sandbox.js";
@@ -5970,20 +5971,14 @@ export class Player extends HTMLDivElement {
 			if (typeof next.prompt == "string") {
 				//next.dialog=next.prompt;
 			} else {
-				var str = "请打出" + get.cnNumber(next.selectCard[0]) + "张";
-				if (filter) {
-					if (filter.name) {
-						str += get.translation(filter.name);
-					} else {
-						str += "牌";
-					}
-				} else {
-					str += "牌";
-				}
+				var str = tf("prompt_play_n_card", "请打出{n}张{card}", {
+					n: get.cnNumber(next.selectCard[0]),
+					card: filter?.name ? get.translation(filter.name) : translateText("牌"),
+				});
 				if (_status.event.getParent().name == "useCard") {
 					var cardname = _status.event.name;
 					if (lib.card[cardname] && lib.translate[cardname]) {
-						str += "响应" + lib.translate[cardname];
+						str += translateText("响应") + lib.translate[cardname];
 					}
 				}
 				next.prompt = str;
@@ -10223,7 +10218,7 @@ export class Player extends HTMLDivElement {
 			ui.refresh(node);
 			node.classList.add("damageadded");
 		}
-		node.innerHTML = str;
+		node.innerHTML = translatePhrase(str);
 		node.dataset.nature = nature || "soil";
 	}
 	prompt_old(name2, className) {

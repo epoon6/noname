@@ -5,6 +5,7 @@ import { Player } from "./player.js";
 import type { GainAnimate } from "./Player/type";
 
 import { delay } from "@/util/index.js";
+import { tf, translateText } from "@/library/i18n.js";
 
 // 未来再改
 export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
@@ -16,7 +17,9 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 
 		const dying = trigger.player;
 		const acted = new Set();
-		const prompt = `${get.translation(trigger.player)}濒死，是否帮助？`;
+		const prompt = tf("prompt_dying_help", "{player}濒死，是否帮助？", {
+			player: get.translation(trigger.player),
+		});
 
 		outer: while (!trigger.player.isDead()) {
 			const player = event.player;
@@ -1976,7 +1979,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 				//_status.imchoosing = true;
 				event.settleed = false;
 
-				event.dialog = ui.create.dialog(event.prompt || "请选择要操作的牌", "hidden", "forcebutton");
+				event.dialog = ui.create.dialog(event.prompt || translateText("请选择要操作的牌"), "hidden", "forcebutton");
 
 				event.switchToAuto = () => {
 					if (!filterOk(event.moved)) {
@@ -5242,14 +5245,12 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 						let str;
 						if (typeof event.filterCard == "object") {
 							const filter = event.filterCard;
-							str = `请使用${get.cnNumber(event.selectCard[0])}张`;
-							if (filter.name) {
-								str += get.translation(filter.name);
-							} else {
-								str += "牌";
-							}
+							str = tf("prompt_use_n_card", "请使用{n}张{card}", {
+								n: get.cnNumber(event.selectCard[0]),
+								card: filter.name ? get.translation(filter.name) : translateText("牌"),
+							});
 						} else {
-							str = "请选择要使用的牌";
+							str = translateText("请选择要使用的牌");
 						}
 						if (event.openskilldialog) {
 							event.skillDialog = ui.create.dialog(event.openskilldialog);
@@ -9689,7 +9690,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 
 		const targets = result.targets;
 		if (targets.length == 2) {
-			const dialogArgs = ["请选择要移动的牌"];
+			const dialogArgs = [translateText("请选择要移动的牌")];
 			const es = targets[0].getCards("e", card => event.filter(card) && targets[1].canEquip(card, event.canReplace));
 			const js = event.nojudge ? [] : targets[0].getCards("j", card => event.filter(card) && targets[1].canAddJudge(card));
 			if (es.length) {
@@ -13313,7 +13314,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 			};
 			//创造dialog
 			event.dialog = ui.create.dialog();
-			event.dialog.addNewRow(event.prompt || "请选择要操作的牌");
+			event.dialog.addNewRow(event.prompt || translateText("请选择要操作的牌"));
 			event.dialog.selectedCard = null;
 			event.dialog.isBusy = false;
 			event.dialog.classList.add("scroll1");
