@@ -1,5 +1,6 @@
 import { _status, game, get, lib, ui } from "noname";
 import { Pagination } from "@/util/pagination.js";
+import { translatePhrase } from "../../library/i18n.js";
 
 export class Dialog extends HTMLDivElement {
 	/** @type { HTMLDivElement } */
@@ -284,6 +285,7 @@ export class Dialog extends HTMLDivElement {
 				this.add(itemx, noclick, zoom);
 			});
 		} else if (typeof item == "string") {
+			item = translatePhrase(item);
 			if (item.startsWith("###")) {
 				const items = item.slice(3).split("###");
 				this.add(items[0], noclick, zoom);
@@ -357,6 +359,7 @@ export class Dialog extends HTMLDivElement {
 	 * @param { boolean } [center]
 	 */
 	addText(str, center) {
+		str = translatePhrase(str);
 		if (str && str.startsWith("<div")) {
 			this.add(str);
 		} else if (center !== false) {
@@ -444,7 +447,7 @@ export class Dialog extends HTMLDivElement {
 	 */
 	setCaption(str) {
 		// @ts-expect-error ignore
-		this.querySelector(".caption").innerHTML = str;
+		this.querySelector(".caption").innerHTML = translatePhrase(str);
 		return this;
 	}
 }

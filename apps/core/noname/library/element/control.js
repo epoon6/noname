@@ -1,4 +1,5 @@
 import { _status, get, lib, ui } from "noname";
+import { translatePhrase } from "../../library/i18n.js";
 
 export class Control extends HTMLDivElement {
 	// @ts-expect-error ignore
@@ -120,7 +121,7 @@ export class Control extends HTMLDivElement {
 		var node = document.createElement("div");
 		this.appendChild(node);
 		node.link = item;
-		node.innerHTML = get.translation(item);
+		node.innerHTML = translatePhrase(get.translation(item));
 		node.addEventListener(lib.config.touchscreen ? "touchend" : "click", ui.click.control);
 	}
 	close() {

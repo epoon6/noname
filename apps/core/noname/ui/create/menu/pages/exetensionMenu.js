@@ -2,6 +2,7 @@ import { menuContainer, popupContainer, updateActive, setUpdateActive, updateAct
 import { ui, game, get, ai, lib, _status } from "noname";
 import { delay } from "@/util/index.js";
 import { security } from "@/util/sandbox.js";
+import { setDisplayText, textEquals } from "../../../../library/i18n.js";
 import { Character } from "@/library/element/index.js";
 
 export const extensionMenu = function (connectMenu) {
@@ -43,7 +44,7 @@ export const extensionMenu = function (connectMenu) {
 	ui.click.extensionTab = function (name) {
 		ui.click.menuTab("扩展");
 		for (var i = 0; i < start.firstChild.childElementCount; i++) {
-			if (start.firstChild.childNodes[i].innerHTML == name) {
+			if (textEquals(start.firstChild.childNodes[i], name)) {
 				clickMode.call(start.firstChild.childNodes[i]);
 				break;
 			}
@@ -1273,7 +1274,7 @@ export const extensionMenu = function (connectMenu) {
 					} else {
 						Object.assign(page.content.pack.character[name], newCharacter);
 					}
-					if (this.innerHTML == "创建武将") {
+					if (textEquals(this, "创建武将")) {
 						createButton(name, fakeme.image64);
 					} else if (currentButton) {
 						if (fakeme.image64) {
@@ -1286,7 +1287,7 @@ export const extensionMenu = function (connectMenu) {
 					dash1.link.classList.add("active");
 				});
 				var delnode = ui.create.div(".menubutton.large", "取消", editnode.parentNode, function () {
-					if (this.innerHTML == "删除") {
+					if (textEquals(this, "删除")) {
 						this.button.remove();
 						var name = this.button.link;
 						delete dash1.content.pack.character[name];
@@ -1711,7 +1712,7 @@ export const extensionMenu = function (connectMenu) {
 							delete page.content.pack.card[name].fullskin;
 						}
 					}
-					if (this.innerHTML == "创建卡牌") {
+					if (textEquals(this, "创建卡牌")) {
 						createButton(name, fakeme.image64, fakeme.classList.contains("fullskin"));
 					} else if (currentButton) {
 						if (fakeme.image64) {
@@ -1738,7 +1739,7 @@ export const extensionMenu = function (connectMenu) {
 					dash2.link.classList.add("active");
 				});
 				var delnode = ui.create.div(".menubutton.large.new_card_delete", "取消", editnode.parentNode, function () {
-					if (this.innerHTML == "删除") {
+					if (textEquals(this, "删除")) {
 						this.button.remove();
 						var name = this.button.link;
 						delete dash2.content.pack.card[name];
@@ -2237,7 +2238,7 @@ export const extensionMenu = function (connectMenu) {
 						}
 						dash1.selectname.value = "current_extension";
 						dash1.selectname.onchange.call(dash1.selectname);
-						if (this.innerHTML == "创建技能") {
+						if (textEquals(this, "创建技能")) {
 							createButton(name);
 							if (page.fromchar == "add") {
 								ui.create.templayer();
@@ -2257,7 +2258,7 @@ export const extensionMenu = function (connectMenu) {
 					newSkill
 				);
 				var delnode = ui.create.div(".menubutton.large.new_card_delete", "取消", editnode.parentNode, function () {
-					if (this.innerHTML == "删除") {
+					if (textEquals(this, "删除")) {
 						this.button.remove();
 						var name = this.button.link;
 						delete dash3.content.pack.skill[name];
@@ -2469,7 +2470,7 @@ export const extensionMenu = function (connectMenu) {
 				}, 200);
 			};
 			var downloadExtension = function (e) {
-				if (this.innerHTML != "下载扩展" && this.innerHTML != "更新扩展") {
+				if (!textEquals(this, "下载扩展") && !textEquals(this, "更新扩展")) {
 					return;
 				}
 				this.classList.remove("update");
