@@ -7,7 +7,7 @@ import { security, initializeSandboxRealms } from "@/util/sandbox.js";
 import { CacheContext } from "@/library/cache/cacheContext.js";
 import { importCardPack, importCharacterPack, importExtension, importMode } from "./import.js";
 import { loadCard, loadCardPile, loadCharacter, loadExtension, loadMode, loadPlay } from "./loading.js";
-import { bindGameDictionaries, loadLocale } from "@/library/i18n.js";
+import { bindGameDictionaries, loadLocale, mountLanguageSwitcher } from "@/library/i18n.js";
 
 // 无名杀，启动！
 export async function boot() {
@@ -43,6 +43,7 @@ export async function boot() {
 	await loadConfig();
 	await loadLocale(config.get("language") || "zh");
 	bindGameDictionaries(lib);
+	mountLanguageSwitcher();
 
 	// 兼容原有鏖战布尔设置，保持原规则并正确显示新的选择菜单。
 	for (const mode of ["guozhan", "connect"]) {

@@ -433,6 +433,97 @@ export function applyDocumentLanguage() {
 	document.title = language === "en" ? "Noname" : "无名杀";
 }
 
+let languageSwitcherMounted = false;
+
+/**
+ * Show a bilingual language switcher that does not depend on menu labels.
+ */
+export function mountLanguageSwitcher() {
+	if (languageSwitcherMounted || typeof document === "undefined") {
+		return;
+	}
+	languageSwitcherMounted = true;
+
+	if (!document.getElementById("language-switch-style")) {
+		const style = document.createElement("style");
+		style.id = "language-switch-style";
+		style.textContent = `
+#language-switch {
+	position: fixed;
+	top: calc(10px + env(safe-area-inset-top, 0px));
+	right: calc(10px + env(safe-area-inset-right, 0px));
+	z-index: 200;
+	display: flex;
+	align-items: stretch;
+	gap: 0;
+	padding: 3px;
+	border-radius: 18px;
+	background: rgba(0, 0, 0, 0.62);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 2px 8px rgba(0, 0, 0, 0.35);
+	pointer-events: auto;
+}
+#language-switch button {
+	position: relative;
+	display: inline-block;
+	min-width: 64px;
+	min-height: 32px;
+	margin: 0;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 15px;
+	background: transparent;
+	color: rgba(255, 255, 255, 0.82);
+	font: 600 14px/32px Helvetica, Arial, sans-serif;
+	cursor: pointer;
+}
+#language-switch button.active {
+	background: rgb(0, 133, 255);
+	color: #fff;
+}
+`;
+		document.head.appendChild(style);
+	}
+
+	const bar = document.createElement("div");
+	bar.id = "language-switch";
+	bar.setAttribute("role", "group");
+	bar.setAttribute("aria-label", "Language");
+
+	for (const [code, label] of Object.entries(languages)) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.dataset.language = code;
+		button.textContent = label;
+		if (code === language) {
+			button.classList.add("active");
+			button.setAttribute("aria-pressed", "true");
+		} else {
+			button.setAttribute("aria-pressed", "false");
+		}
+		button.addEventListener("click", event => {
+			event.preventDefault();
+			event.stopPropagation();
+			void switchLanguage(code);
+		});
+		bar.appendChild(button);
+	}
+
+	document.body.appendChild(bar);
+}
+
+/**
+ * @param {string} next
+ */
+async function switchLanguage(next) {
+	const lang = next === "en" ? "en" : "zh";
+	if (lang === language) {
+		return;
+	}
+	const { game } = await import("noname");
+	game.saveConfig("language", lang);
+	game.reload();
+}
+
 async function loadCatalogFiles(lang) {
 	const modules =
 		lang === "zh"

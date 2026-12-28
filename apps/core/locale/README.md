@@ -12,7 +12,7 @@ When the language setting is English, the game looks up the matching key. If a k
 
 ## Switch language
 
-Options → General → Language. The game restarts after a change.
+A **中文 / English** switch stays in the top-right corner of the screen, including the start screen. The same setting is also under Options → General → Language. Changing it restarts the game.
 
 ## Add a translation
 
@@ -30,6 +30,7 @@ Display code pulls those keys through `t()`, `uiText()`, `configText()`, and `tr
 - Engine dictionary: buttons, phases, factions, suits, seats
 - Pack and mode names
 - Menu tabs and the language setting
+- A top-right 中文 / English switch that stays visible without opening Options
 - Identity role labels
 - Standard and Military Expansion cards
 - Standard and Mythos characters
