@@ -1,6 +1,6 @@
 import { menuContainer, popupContainer, updateActive, setUpdateActive, updateActiveCard, setUpdateActiveCard, menux, menuxpages, menuUpdates, openMenu, clickToggle, clickSwitcher, clickContainer, clickMenuItem, createMenu, createConfig } from "../index.js";
 import { ui, game, get, ai, lib, _status } from "noname";
-import { uiText } from "../../../../library/i18n.js";
+import { setDisplayText, textEquals, uiText } from "../../../../library/i18n.js";
 
 export const startMenu = function (connectMenu) {
 	/**
@@ -311,15 +311,15 @@ export const startMenu = function (connectMenu) {
 				}
 				if (!connectMenu) {
 					var hidemode = ui.create.div(".config.pointerspan", "<span>隐藏此模式</span>", page, function () {
-						if (this.firstChild.innerHTML == "隐藏此模式") {
-							this.firstChild.innerHTML = "此模式将在重启后隐藏";
+						if (textEquals(this.firstChild, "隐藏此模式")) {
+							setDisplayText(this.firstChild, "此模式将在重启后隐藏");
 							lib.config.hiddenModePack.add(mode);
 							if (!lib.config.prompt_hidepack) {
 								alert("隐藏的扩展包可通过选项-其它-重置隐藏内容恢复");
 								game.saveConfig("prompt_hidepack", true);
 							}
 						} else {
-							this.firstChild.innerHTML = "隐藏此模式";
+							setDisplayText(this.firstChild, "隐藏此模式");
 							lib.config.hiddenModePack.remove(mode);
 						}
 						game.saveConfig("hiddenModePack", lib.config.hiddenModePack);

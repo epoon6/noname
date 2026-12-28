@@ -1,5 +1,6 @@
 import { menuContainer, popupContainer, updateActive, setUpdateActive, updateActiveCard, setUpdateActiveCard, menux, menuxpages, menuUpdates, openMenu, clickToggle, clickSwitcher, clickContainer, clickMenuItem, createMenu, createConfig } from "../index.js";
 import { ui, game, get, ai, lib, _status } from "noname";
+import { setDisplayText, textEquals } from "../../../../library/i18n.js";
 
 export const cardPackMenu = function (connectMenu) {
 	/**
@@ -304,15 +305,15 @@ export const cardPackMenu = function (connectMenu) {
 			page.classList.add("leftbutton");
 			if (!connectMenu && !lib.config.all.sgscards.includes(mode) && !mode.startsWith("mode_")) {
 				ui.create.div(".config.pointerspan", "<span>隐藏卡牌包</span>", page, function () {
-					if (this.firstChild.innerHTML == "隐藏卡牌包") {
-						this.firstChild.innerHTML = "卡牌包将在重启后隐藏";
+					if (textEquals(this.firstChild, "隐藏卡牌包")) {
+						setDisplayText(this.firstChild, "卡牌包将在重启后隐藏");
 						lib.config.hiddenCardPack.add(mode);
 						if (!lib.config.prompt_hidepack) {
 							alert("隐藏的扩展包可通过选项-其它-重置隐藏内容恢复");
 							game.saveConfig("prompt_hidepack", true);
 						}
 					} else {
-						this.firstChild.innerHTML = "隐藏卡牌包";
+						setDisplayText(this.firstChild, "隐藏卡牌包");
 						lib.config.hiddenCardPack.remove(mode);
 					}
 					game.saveConfig("hiddenCardPack", lib.config.hiddenCardPack);

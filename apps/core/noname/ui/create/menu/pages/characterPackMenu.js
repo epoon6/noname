@@ -1,5 +1,6 @@
 import { menuContainer, popupContainer, updateActive, setUpdateActive, updateActiveCard, setUpdateActiveCard, menux, menuxpages, menuUpdates, openMenu, clickToggle, clickSwitcher, clickContainer, clickMenuItem, createMenu, createConfig } from "../index.js";
 import { ui, game, get, ai, lib, _status } from "noname";
+import { setDisplayText, textEquals } from "../../../../library/i18n.js";
 
 export const characterPackMenu = function (connectMenu) {
 	/**
@@ -380,9 +381,9 @@ export const characterPackMenu = function (connectMenu) {
 					ui.create.div(".config.pointerspan", '<span style="opacity:0.5">该武将包不可被隐藏</span>', page);
 				} else if (!mode.startsWith("mode_")) {
 					ui.create.div(".config.pointerspan", "<span>隐藏武将包</span>", page, function () {
-						if (this.firstChild.innerHTML == "隐藏武将包") {
+						if (textEquals(this.firstChild, "隐藏武将包")) {
 							if (confirm("真的要隐藏“" + get.translation(mode + "_character_config") + "”武将包吗？\n建议使用“关闭”而不是“隐藏”功能，否则将会影响其他相关武将包的正常运行！")) {
-								this.firstChild.innerHTML = "武将包将在重启后隐藏";
+								setDisplayText(this.firstChild, "武将包将在重启后隐藏");
 								lib.config.hiddenCharacterPack.add(mode);
 								if (!lib.config.prompt_hidepack) {
 									alert("隐藏的扩展包可通过选项-其它-重置隐藏内容恢复");
@@ -390,7 +391,7 @@ export const characterPackMenu = function (connectMenu) {
 								}
 							}
 						} else {
-							this.firstChild.innerHTML = "隐藏武将包";
+							setDisplayText(this.firstChild, "隐藏武将包");
 							lib.config.hiddenCharacterPack.remove(mode);
 						}
 						game.saveConfig("hiddenCharacterPack", lib.config.hiddenCharacterPack);

@@ -1,6 +1,7 @@
 import { menuContainer, menuxpages, menuUpdates, openMenu, clickToggle, clickSwitcher, clickContainer, clickMenuItem, createMenu, createConfig } from "../index.js";
 import { ui, game, get, ai, lib, _status } from "noname";
 import { createApp } from "vue";
+import { setDisplayText, textEquals } from "../../../../library/i18n.js";
 import { security } from "@/util/sandbox.js";
 import { formatBuildLabel } from "@/util/meta";
 import dedent from "dedent";
@@ -186,7 +187,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 			if (!node) {
 				return false;
 			}
-			return node.innerHTML == "横置" || node.innerHTML == "翻面" || node.innerHTML == "换人" || node.innerHTML == "复活";
+			return textEquals(node, "横置") || textEquals(node, "翻面") || textEquals(node, "换人") || textEquals(node, "复活");
 		};
 		var checkCheat = function () {
 			if (norow2()) {
@@ -199,7 +200,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 					row2.childNodes[i].classList.remove("unselectable");
 				}
 			}
-			if (currentrow1 && currentrow1.innerHTML == "复活") {
+			if (currentrow1 && textEquals(currentrow1, "复活")) {
 				for (var i = 0; i < row3.childNodes.length; i++) {
 					if (row3.childNodes[i].dead) {
 						row3.childNodes[i].style.display = "";
@@ -211,7 +212,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 				}
 			} else {
 				for (var i = 0; i < row3.childElementCount; i++) {
-					if (currentrow1 && currentrow1.innerHTML == "换人" && row3.childNodes[i].link == game.me) {
+					if (currentrow1 && textEquals(currentrow1, "换人") && row3.childNodes[i].link == game.me) {
 						row3.childNodes[i].classList.add("unselectable");
 					} else {
 						row3.childNodes[i].classList.remove("unselectable");
@@ -329,7 +330,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 					currentrow1.classList.remove("selectedx");
 				}
 				currentrow1 = this;
-				if (this.innerHTML == "换人") {
+				if (textEquals(this, "换人")) {
 					for (var i = 0; i < row3.childNodes.length; i++) {
 						row3.childNodes[i].classList.remove("glow");
 					}
@@ -380,7 +381,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 				return;
 			}
 			this.classList.toggle("glow");
-			if (currentrow1 && currentrow1.innerHTML == "换人" && this.classList.contains("glow")) {
+			if (currentrow1 && textEquals(currentrow1, "换人") && this.classList.contains("glow")) {
 				if (this.link == game.me) {
 					this.classList.remove("glow");
 				}
@@ -834,11 +835,11 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 			node.link = page;
 			page.style.paddingBottom = "10px";
 			var reset = function () {
-				if (this.innerHTML == "重置") {
-					this.innerHTML = "确定";
+				if (textEquals(this, "重置")) {
+					setDisplayText(this, "确定");
 					var that = this;
 					setTimeout(function () {
-						that.innerHTML = "重置";
+						setDisplayText(that, "重置");
 					}, 1000);
 				} else {
 					this.parentNode.previousSibling.remove();
@@ -1083,7 +1084,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 
 	if (!connectMenu) {
 		var node = ui.create.div(".menubutton.large", "帮助", start.firstChild, function () {
-			if (this.innerHTML == "帮助") {
+			if (textEquals(this, "帮助")) {
 				cheatButton.style.display = "none";
 				runButton.style.display = "none";
 				clearButton.style.display = "none";
@@ -1091,7 +1092,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 				saveButton.style.display = "none";
 				deleteButton.style.display = "none";
 
-				this.innerHTML = "返回";
+				setDisplayText(this, "返回");
 				let firstHelp = null;
 				for (var i = 0; i < start.firstChild.childElementCount; i++) {
 					var nodex = start.firstChild.childNodes[i];
@@ -1109,7 +1110,7 @@ export const otherMenu = function (/** @type { boolean | undefined } */ connectM
 					clickMode.call(firstHelp);
 				}
 			} else {
-				this.innerHTML = "帮助";
+				setDisplayText(this, "帮助");
 				let firstOther = null;
 				for (var i = 0; i < start.firstChild.childElementCount; i++) {
 					var nodex = start.firstChild.childNodes[i];
