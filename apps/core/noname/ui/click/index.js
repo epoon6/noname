@@ -1,5 +1,5 @@
 import { lib, game, get, _status, ui } from "noname";
-import { setDisplayText, textEquals, translatePhrase, translateText } from "../library/i18n.js";
+import { setDisplayText, textEquals, translatePhrase, translateText } from "../../library/i18n.js";
 export class Click {
 	/**
 	 * @type {() => void}
