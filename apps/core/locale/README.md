@@ -38,4 +38,7 @@ Chinese names are drawn in vertical boxes. English uses `apps/core/layout/defaul
 - Identity role labels
 - Standard and Military Expansion cards, with rule text kept short and checked against how the cards work
 - Character names, skill names, and skill text for every character pack
+- Remaining card packs, mode text, voices, bios, titles, and help
 - Hardcoded menus, settings, and in-match prompts, looked up from the same dictionaries
+- Background, music, font, and theme names
+- Rule tooltips, Guozhan tooltips, and Boss tactics

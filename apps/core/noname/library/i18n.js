@@ -543,7 +543,11 @@ async function switchLanguage(next) {
 async function loadCatalogFiles(lang) {
 	const modules =
 		lang === "zh"
-			? await Promise.all([import("../../locale/zh/ui.js"), import("../../locale/zh/config.js")])
+			? await Promise.all([
+					import("../../locale/zh/ui.js"),
+					import("../../locale/zh/config.js"),
+					import("../../locale/zh/phrases.js"),
+				])
 			: await Promise.all([
 					import("../../locale/en/core.js"),
 					import("../../locale/en/package.js"),
@@ -577,6 +581,19 @@ async function loadCatalogFiles(lang) {
 					import("../../locale/en/sixiang.js"),
 					import("../../locale/en/diy.js"),
 					import("../../locale/en/key.js"),
+					import("../../locale/en/card_rest.js"),
+					import("../../locale/en/mode_boss.js"),
+					import("../../locale/en/mode_brawl.js"),
+					import("../../locale/en/mode_chess.js"),
+					import("../../locale/en/mode_doudizhu.js"),
+					import("../../locale/en/mode_guozhan.js"),
+					import("../../locale/en/mode_single.js"),
+					import("../../locale/en/mode_stone.js"),
+					import("../../locale/en/mode_tafang.js"),
+					import("../../locale/en/mode_versus.js"),
+					import("../../locale/en/poptip.js"),
+					import("../../locale/en/zhanfa.js"),
+					import("../../locale/en/phrases.js"),
 				]);
 	for (const mod of modules) {
 		if (mod.phrases) {
