@@ -7,7 +7,7 @@ import { security, initializeSandboxRealms } from "@/util/sandbox.js";
 import { CacheContext } from "@/library/cache/cacheContext.js";
 import { importCardPack, importCharacterPack, importExtension, importMode } from "./import.js";
 import { loadCard, loadCardPile, loadCharacter, loadExtension, loadMode, loadPlay } from "./loading.js";
-import { bindGameDictionaries, loadLocale, mountLanguageSwitcher } from "@/library/i18n.js";
+import { applyDocumentLanguage, bindGameDictionaries, loadLocale, mountLanguageSwitcher } from "@/library/i18n.js";
 
 // 无名杀，启动！
 export async function boot() {
@@ -116,6 +116,7 @@ export async function boot() {
 	game.layout = layout;
 
 	await loadCss();
+	applyDocumentLanguage();
 	initSheet();
 
 	await lib.init.promises.js("game", "package");
