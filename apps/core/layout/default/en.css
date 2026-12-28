@@ -47,14 +47,14 @@ html[lang="en"] #window > .choosedouble.character > .name {
 	-webkit-writing-mode: horizontal-tb !important;
 	left: 5px !important;
 	right: auto !important;
-	top: 20px !important;
+	top: 18px !important;
 	bottom: auto !important;
 	width: auto !important;
 	max-width: 68px;
-	max-height: 92px;
-	font-size: 13px !important;
+	max-height: 96px;
+	font-size: 11px !important;
 	font-family: Helvetica, Arial, sans-serif !important;
-	line-height: 1.08 !important;
+	line-height: 1.05 !important;
 	text-align: left;
 	white-space: normal !important;
 	overflow: hidden;
@@ -111,15 +111,15 @@ html[lang="en"] .button.character.longcharacter > .name {
 html[lang="en"] .button.character > .name.long,
 html[lang="en"] .button.newstyle > .name.long,
 html[lang="en"] .dialog .buttons > .button.character > .name.long {
-	top: 6px !important;
-	font-size: 10px !important;
-	line-height: 1.05 !important;
-	max-height: 66px !important;
+	top: 5px !important;
+	font-size: 9px !important;
+	line-height: 1.02 !important;
+	max-height: 68px !important;
 }
 
 html[lang="en"] .dialog .buttons > .button.character > .name.long,
 html[lang="en"] .button.character.longcharacter > .name.long {
-	max-height: 80px !important;
+	max-height: 82px !important;
 }
 
 html[lang="en"] .button.replaceButton,
@@ -154,12 +154,126 @@ html[lang="en"] .player .identity > div {
 html[lang="en"] #splash > div > .splashtext {
 	writing-mode: horizontal-tb !important;
 	-webkit-writing-mode: horizontal-tb !important;
-	right: 8px;
-	bottom: 8px;
-	left: 8px;
-	font-size: 22px;
-	text-align: right;
+	right: 4px;
+	bottom: 6px;
+	left: 4px;
+	width: auto;
+	max-width: calc(100% - 8px);
+	font-size: 13px;
+	line-height: 1.05;
+	font-family: Helvetica, Arial, sans-serif;
+	text-align: center;
 	white-space: normal;
+	overflow: hidden;
+}
+
+html[lang="en"] .menu.main {
+	width: min(560px, calc(100vw - 24px));
+	height: min(440px, calc(100vh - 68px));
+}
+
+html[lang="en"] .menu-container > .menu.main.center {
+	left: max(12px, calc(50% - 280px));
+}
+
+html[lang="en"] .menu.main > .menu-tab {
+	display: flex;
+	align-items: stretch;
+	width: calc(100% - 12px);
+	padding-left: 6px;
+	padding-right: 6px;
+	box-sizing: border-box;
+	overflow-x: auto;
+	overflow-y: hidden;
+	text-align: left;
+}
+
+html[lang="en"] .menu.main > .menu-tab > div {
+	flex: 0 0 auto;
+	width: auto;
+	margin-left: 2px;
+	margin-right: 2px;
+	padding-left: 6px;
+	padding-right: 6px;
+	font-size: 13px;
+	font-family: Helvetica, Arial, sans-serif;
+	white-space: nowrap;
+}
+
+html[lang="en"] .menu.main > .menu-content > div > .left.pane > div {
+	height: auto;
+	min-height: 26px;
+	font-size: 16px;
+	line-height: 1.15;
+	font-family: Helvetica, Arial, sans-serif;
+	white-space: normal;
+	overflow: hidden;
+}
+
+html[lang="en"] .menu.main .config,
+html[lang="en"] .menu.main .config.toggle,
+html[lang="en"] .menu.main .config.switcher {
+	white-space: normal !important;
+	line-height: 1.25 !important;
+	height: auto !important;
+	min-height: 28px;
+	padding-right: 86px;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+html[lang="en"] #window:not(.low_performance) .menu.main > .menu-content > div > .right.pane > div:not(.expanded) > .config.auto-hide,
+html[lang="en"] #window:not(.low_performance) .menu.main > .menu-content > div > .right.pane > div > .config.hidden,
+html[lang="en"] #window.low_performance .menu.main > .menu-content > div > .right.pane > div:not(.expanded) > .config.auto-hide,
+html[lang="en"] #window.low_performance .menu.main > .menu-content > div > .right.pane > div > .config.hidden {
+	margin-top: 0 !important;
+	max-height: 0 !important;
+	min-height: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	overflow: hidden;
+}
+
+html[lang="en"] .menu.main > .menu-content > div > .menubutton.round {
+	left: auto;
+	right: 10px;
+	top: auto;
+	bottom: 10px;
+	font-size: 16px;
+	line-height: 40px;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+html[lang="en"] .menu.main > .menu-content > div > .right.pane > div {
+	padding-bottom: 58px;
+}
+
+html[lang="en"] #shortcut > div.menubutton.round {
+	font-size: 15px !important;
+	line-height: 100px !important;
+	letter-spacing: 0 !important;
+	font-family: Helvetica, Arial, sans-serif !important;
+	white-space: nowrap;
+}
+
+html[lang="en"] #shortcut > div.menubutton.round > span {
+	width: 100px;
+	left: 0;
+}
+
+html[lang="en"] #shortcut > .favmodelist:not(.menubutton) {
+	width: 168px;
+	left: calc(50% - 450px);
+}
+
+html[lang="en"] #shortcut > .favmodelist > .menubutton.large {
+	width: 168px;
+	font-size: 16px !important;
+	line-height: 18px !important;
+	font-family: Helvetica, Arial, sans-serif !important;
+	white-space: nowrap;
+	text-align: left;
 }
 
 html[lang="en"] .player > .turned > div,

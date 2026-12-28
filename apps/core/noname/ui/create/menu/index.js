@@ -168,6 +168,7 @@ export function createMenu(connectMenu, tabs, config) {
 			active._link.remove();
 		}
 		this.classList.add("active");
+		menuTabBar.style.width = this.offsetWidth + "px";
 		menuTabBar.style.transform = "translateX(" + (this.getBoundingClientRect().left - this.parentNode.firstChild.getBoundingClientRect().left) / get.menuZoom() + "px)";
 		menuContent.appendChild(this._link);
 	};
@@ -186,6 +187,9 @@ export function createMenu(connectMenu, tabs, config) {
 		var tabNode = ui.create.div(active ? ".active" : "", tabs[i], menuTab, clickTab);
 		tabNode._link = pages[i];
 		setDisplayText(tabNode, tabs[i]);
+		if (active) {
+			menuTabBar.style.width = tabNode.offsetWidth + "px";
+		}
 	}
 	return {
 		menu: menu,
