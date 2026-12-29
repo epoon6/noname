@@ -320,3 +320,19 @@ html[lang="en"] #window > .dialog.popped .caption {
 	white-space: normal;
 	overflow-wrap: anywhere;
 }
+
+html[lang="en"] #window > .dialog.popped.hoverdialog .newgame {
+	display: block;
+	width: calc(100% - 12px);
+}
+
+html[lang="en"] #window > .dialog.popped.hoverdialog .newgame > div {
+	display: block;
+	margin: 0;
+	padding: 4px 10px;
+	text-align: left;
+	white-space: nowrap;
+	font-family: Helvetica, Arial, sans-serif;
+	font-size: 15px;
+	line-height: 18px;
+}

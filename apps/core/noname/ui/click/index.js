@@ -1,5 +1,5 @@
 import { lib, game, get, _status, ui } from "noname";
-import { setDisplayText, textEquals, translatePhrase, translateText } from "../../library/i18n.js";
+import { getLanguage, setDisplayText, textEquals, translatePhrase, translateText } from "../../library/i18n.js";
 export class Click {
 	/**
 	 * @type {() => void}
@@ -939,7 +939,8 @@ export class Click {
 			e.stopPropagation();
 		});
 
-		var rows = Math.floor(lib.config.all.mode.length / 3);
+		var english = getLanguage() === "en";
+		var columns = english ? 1 : 3;
 		uiintro.type = "config";
 		var modes = lib.config.modeorder || lib.config.all.mode.slice(0);
 		for (var i = 0; i < modes.length; i++) {
@@ -947,10 +948,11 @@ export class Click {
 				modes.splice(i--, 1);
 			}
 		}
+		var rows = english ? modes.length : Math.floor(lib.config.all.mode.length / 3);
 		for (var k = 0; k < rows; k++) {
 			var node = ui.create.div(".newgame.pointernode");
-			for (var i = 0; i < 3 && i + k * 3 < modes.length; i++) {
-				var thismode = modes[i + k * 3];
+			for (var i = 0; i < columns && i + k * columns < modes.length; i++) {
+				var thismode = modes[i + k * columns];
 				var div = ui.create.div(thismode == (_status.sourcemode || lib.config.mode) ? ".underlinenode.on" : ".underlinenode", node);
 				div.innerHTML = lib.translate[thismode];
 				div.link = thismode;

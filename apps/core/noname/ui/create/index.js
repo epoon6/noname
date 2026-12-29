@@ -6,7 +6,7 @@ import { extensionMenu } from "./menu/pages/exetensionMenu.js";
 import { optionsMenu } from "./menu/pages/optionsMenu.js";
 import { otherMenu } from "./menu/pages/otherMenu.js";
 import { startMenu } from "./menu/pages/startMenu.js";
-import { translatePhrase, translateText } from "../../library/i18n.js";
+import { getLanguage, translatePhrase, translateText } from "../../library/i18n.js";
 import { createEditor } from "./editor.js";
 import { Pagination } from "@/util/pagination.js";
 
@@ -2430,7 +2430,7 @@ export class Create {
 		lib.setPopped(ui.commonCardPileButton, ui.click.commonCardPileButton, 220);
 		ui.wuxie = ui.create.system("不询问无懈", ui.click.wuxie, true);
 		if (!lib.config.touchscreen) {
-			lib.setPopped(ui.config2, ui.click.pauseconfig, 170);
+			lib.setPopped(ui.config2, ui.click.pauseconfig, getLanguage() === "en" ? 200 : 170);
 		}
 		ui.auto = ui.create.system("托管", ui.click.auto);
 		if (!game.syncMenu) {
