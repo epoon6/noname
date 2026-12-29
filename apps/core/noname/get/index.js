@@ -5378,7 +5378,7 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 					} else {
 						translation = get.translation(skills[i]);
 						if (!lib.skill[skills[i]].nobracket) {
-							translation = `【${translation.slice(0, 2)}】`;
+							translation = getLanguage() === "en" ? `【${translation}】` : `【${translation.slice(0, 2)}】`;
 						}
 					}
 
@@ -6200,7 +6200,7 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 						} else {
 							translation = get.translation(skills[i]);
 							if (!lib.skill[skills[i]].nobracket) {
-								translation = `【${translation.slice(0, 2)}】`;
+								translation = getLanguage() === "en" ? `【${translation}】` : `【${translation.slice(0, 2)}】`;
 							}
 						}
 

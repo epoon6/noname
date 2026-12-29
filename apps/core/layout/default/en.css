@@ -311,3 +311,12 @@ html[lang="en"] .marks > .card > .name {
 	font-size: 9px !important;
 	transform: none !important;
 }
+
+html[lang="en"] #window > .dialog.popped {
+	width: min(360px, calc(100vw - 24px));
+}
+
+html[lang="en"] #window > .dialog.popped .caption {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
